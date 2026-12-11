@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>จับให้ได้ถ้านายแน่จริง</title>
+<meta name="claude:search" content="A microbiology memory match card game with 12 to 15 selectable pairs (24–30 cards). Players flip two cards at a time to pair an English-labelled picture with the same picture labelled in Thai, such as Bread and ขนมปัง or Yeast and ยีสต์. Each match opens a short Thai explanation of the microbes involved. Styled like a Gram stain, with crystal-violet ground, safranin-pink accents and petri-dish card backs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@500;600&family=Sarabun:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#2b1660,#170b35);--band:light-dark(#3a1f7a,#231049);--ink:#fff;--soft:light-dark(#d9ccff,#c2b2f0);--pink:#ff4f8b;--agar:#ffe9a8;--card:light-dark(#fffaf0,#fbf3e2);--cardink:#24124f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Sarabun,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3{font-family:Mitr,Sarabun,sans-serif;font-weight:600;line-height:1.1;margin:0}
+button{font:600 16px Mitr,Sarabun,sans-serif;cursor:pointer;border:0;border-radius:999px;min-height:44px;padding:0 22px}
+button:focus-visible,.card:focus-visible{outline:3px solid var(--agar);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--band);padding:18px 16px}
+.hw{max-width:1100px;margin:auto;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between}
+header h1{font-size:clamp(26px,4.6vw,44px)}
+header h1 span{color:var(--pink)}
+header p{margin:4px 0 0;color:var(--soft);font-size:16px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.st{background:var(--bg);border-radius:14px;padding:6px 14px;text-align:center;min-width:78px}
+.st b{display:block;font:600 22px Mitr,sans-serif}
+.st small{color:var(--soft);font-size:13px}
+#restart{background:var(--pink);color:#fff}
+.lvl{display:flex;flex-direction:column;align-items:center;font-size:13px;color:var(--soft)}
+.lvl select{font:600 16px Mitr,sans-serif;min-height:44px;border-radius:12px;border:0;padding:0 10px;background:var(--agar);color:var(--cardink);cursor:pointer}
+</style>
+<header>
+  <div class="hw">
+    <div>
+      <h1>จับให้ได้<span>ถ้านายแน่จริง</span></h1>
+      <p>Microbiology Memory Match — จับคู่ภาพภาษาอังกฤษกับคำแปลภาษาไทย</p>
+    </div>
+    <div class="stats">
+      <div class="st"><b id="pairs">0/15</b><small>คู่ที่จับได้</small></div>
+      <div class="st"><b id="moves">0</b><small>ครั้งที่เปิด</small></div>
+      <div class="st"><b id="time">0:00</b><small>เวลา</small></div>
+      <label class="lvl">จำนวนคู่
+        <select id="count"><option value="12">12 คู่</option><option value="13">13 คู่</option><option value="14">14 คู่</option><option value="15" selected>15 คู่</option></select>
+      </label>
+      <button id="restart" type="button">เริ่มใหม่</button>
+    </div>
+  </div>
+</header>
+
+<style>
+main{max-width:1100px;margin:auto;padding:20px 16px 40px}
+#board{--c:6;--g:12px;display:flex;flex-wrap:wrap;justify-content:center;gap:var(--g)}
+@media(max-width:620px){#board{--c:5;--g:7px}}
+.card{width:calc((100% - (var(--c) - 1) * var(--g)) / var(--c));aspect-ratio:3/4;perspective:800px;background:none;padding:0;border-radius:14px;min-height:0}
+.in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.card.open .in,.card.done .in{transform:rotateY(180deg)}
+.f{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.back{background:radial-gradient(circle at 50% 50%,var(--agar) 0 38%,#f3cf6c 39% 41%,#d9c3ff 42% 46%,transparent 47%),repeating-linear-gradient(45deg,#4b2a9a 0 8px,#432489 8px 16px);box-shadow:0 3px 0 #1a0b3d}
+.back span{font:600 clamp(18px,3.4vw,30px) Mitr,sans-serif;color:#7b3fb5}
+.back i{position:absolute;width:7%;aspect-ratio:1;border-radius:50%;background:var(--pink);opacity:.8}
+.front{background:var(--card);color:var(--cardink);transform:rotateY(180deg);padding:8% 6% 6%;box-shadow:0 3px 0 #1a0b3d}
+.front svg{width:82%;flex:1;min-height:0}
+.front b{font:600 clamp(13px,1.9vw,18px)/1.15 Mitr,sans-serif;text-align:center;margin-top:4px;overflow-wrap:anywhere}
+.front em{position:absolute;top:6px;right:7px;font:600 11px/1 Mitr,sans-serif;font-style:normal;background:#ece4ff;color:#5b2fb0;border-radius:6px;padding:3px 5px}
+.front em.th{background:#ffe1ec;color:#c0225c}
+.card.done .front{background:#fff;box-shadow:0 0 0 3px var(--pink),0 3px 0 #1a0b3d}
+.card.bad .front{animation:shake .4s}
+@keyframes shake{25%{translate:-4px}75%{translate:4px}}
+@media(max-width:620px){.front em{display:none}.front{padding:10% 4% 6%}}
+</style>
+<main>
+  <div id="board" aria-label="กระดานไพ่ 30 ใบ"></div>
+</main>
+
+<style>
+#learn{max-width:1100px;margin:0 auto;padding:0 16px 48px}
+#learn h2{font-size:24px;margin-bottom:6px}
+#learn p{color:var(--soft);margin:0 0 12px}
+#chips{display:flex;flex-wrap:wrap;gap:8px}
+#chips button{background:var(--band);color:var(--ink);font-weight:500;min-height:40px;padding:0 16px;font-size:15px}
+#chips button:hover{background:var(--pink)}
+</style>
+<section id="learn">
+  <h2>สมุดสะสมความรู้</h2>
+  <p id="lp">จับคู่ได้แล้วคำอธิบายจะเก็บไว้ที่นี่ แตะเพื่ออ่านซ้ำ</p>
+  <div id="chips"></div>
+</section>
+
+<style>
+.ov{position:fixed;inset:0;background:rgb(15 5 40/.72);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+.ov.show{display:flex}
+.box{background:var(--card);color:var(--cardink);border-radius:22px;max-width:520px;width:100%;padding:24px;text-align:center;animation:pop .3s}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.box{max-height:calc(100vh - 32px);overflow-y:auto}
+.box>#fI svg{width:110px;height:110px}
+.ph{margin:0 0 12px}
+.ph img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;background:#efe8fb;display:block}
+.ph figcaption{font-size:14px;color:#5d4f80;margin-top:6px;text-align:left}
+.ph figcaption a{color:#7b3fb5}
+.ph.off{display:none}
+.note{font-size:13px;color:#7a6c99;margin:-4px 0 8px}
+.box h3{font-size:clamp(24px,5vw,32px)}
+.box .tag{display:inline-block;margin:8px 0 4px;background:#ffe1ec;color:#b01f55;border-radius:999px;padding:4px 14px;font-style:italic;font-size:15px}
+.box p{text-align:left;margin:10px 0 18px;font-size:17px}
+.box button{background:#5b2fb0;color:#fff}
+.win h3{color:#5b2fb0}
+.stars{font-size:40px;color:#ffb400;letter-spacing:6px}
+.wr{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:10px 0 18px}
+.wr div{background:#f1ebff;border-radius:14px;padding:8px 16px}
+.wr b{display:block;font:600 24px Mitr,sans-serif}
+</style>
+<div class="ov" id="fact" role="dialog" aria-modal="true" aria-labelledby="fT">
+  <div class="box">
+    <figure class="ph" id="fP"><img id="fImg" alt=""><figcaption><span id="fCap"></span> · <a id="fSrc" href="#" target="_blank" rel="noopener">ที่มาภาพ</a></figcaption></figure>
+    <div id="fI"></div>
+    <div class="note" id="fN">ภาพจริงจากกล้องจุลทรรศน์จะแสดงเมื่อเปิดเกมจาก GitHub Pages หรือเว็บทั่วไป</div>
+    <h3 id="fT"></h3>
+    <div class="tag" id="fM"></div>
+    <p id="fD"></p>
+    <button type="button" id="fB">เล่นต่อ</button>
+  </div>
+</div>
+<div class="ov" id="win" role="dialog" aria-modal="true" aria-labelledby="wT">
+  <div class="box win">
+    <div class="stars" id="wS"></div>
+    <h3 id="wT">เก่งมาก! จับครบทั้ง 15 คู่</h3>
+    <div class="wr">
+      <div><b id="wM"></b>ครั้งที่เปิด</div>
+      <div><b id="wTi"></b>เวลา</div>
+      <div><b id="wB"></b>สถิติดีที่สุด</div>
+    </div>
+    <button type="button" id="wA">เล่นอีกครั้ง</button>
+  </div>
+</div>
+
+<script>
+{
+const S={
+bread:'<ellipse cx="50" cy="64" rx="40" ry="20" fill="#b9732f"/><path d="M10 62c0-22 18-36 40-36s40 14 40 36z" fill="#e0a458"/><path d="M28 42l8 11M46 37l8 11M64 40l8 11" stroke="#a5652a" stroke-width="4" stroke-linecap="round"/>',
+milk:'<rect x="36" y="6" width="28" height="9" rx="2" fill="#3f8fc4"/><path d="M38 15h24v11l8 12v46a6 6 0 0 1-6 6H36a6 6 0 0 1-6-6V38l8-12z" fill="#fff" stroke="#3f8fc4" stroke-width="3"/><path d="M31 54h38v30a5 5 0 0 1-5 5H36a5 5 0 0 1-5-5z" fill="#dcefff"/><circle cx="50" cy="70" r="8" fill="#fff" stroke="#3f8fc4" stroke-width="2"/>',
+beer:'<path d="M64 42h8a8 8 0 0 1 8 8v16a8 8 0 0 1-8 8h-8" fill="none" stroke="#d99a1e" stroke-width="6"/><rect x="22" y="30" width="44" height="58" rx="6" fill="#f2b632"/><circle cx="34" cy="60" r="3" fill="#ffe08a"/><circle cx="48" cy="72" r="2.5" fill="#ffe08a"/><circle cx="54" cy="52" r="2" fill="#ffe08a"/><path d="M18 34c-2-8 6-14 13-11 3-9 16-9 19-1 5-6 18-3 17 7 5 1 6 7 2 9H20z" fill="#fff8e6" stroke="#e8d7a8" stroke-width="1.5"/>',
+wine:'<path d="M30 12h40c0 32-8 44-20 44S30 44 30 12z" fill="#f6eef3" stroke="#7a1f3d" stroke-width="2"/><path d="M31 28h38c-2 17-9 26-19 26s-17-9-19-26z" fill="#8e1b3f"/><rect x="48" y="56" width="4" height="26" fill="#9a8fa8"/><ellipse cx="50" cy="85" rx="17" ry="4.5" fill="#9a8fa8"/>',
+microscope:'<rect x="20" y="84" width="60" height="9" rx="3" fill="#2c2a4a"/><path d="M64 84V58a20 20 0 0 0-20-20" fill="none" stroke="#2c2a4a" stroke-width="9" stroke-linecap="round"/><rect x="24" y="62" width="44" height="6" rx="2" fill="#57547d"/><g transform="rotate(-25 40 32)"><rect x="32" y="12" width="15" height="40" rx="3" fill="#7b78a8"/><rect x="30" y="6" width="19" height="8" rx="2" fill="#2c2a4a"/><rect x="35" y="52" width="9" height="9" fill="#2c2a4a"/></g><circle cx="70" cy="70" r="5" fill="#ff4f8b"/>',
+bacteria:'<g fill="#ff8fb3" stroke="#c0225c" stroke-width="2"><rect x="14" y="20" width="44" height="17" rx="8.5" transform="rotate(-20 36 28)"/><rect x="38" y="48" width="44" height="17" rx="8.5" transform="rotate(15 60 56)"/><rect x="12" y="66" width="32" height="15" rx="7.5"/></g><path d="M82 64q7 4 4 11t5 12M58 18q6-6 2-12M12 74q-6 4-4 10" stroke="#c0225c" fill="none" stroke-width="2" stroke-linecap="round"/>',
+yeast:'<g fill="#f4d58d" stroke="#b8902f" stroke-width="2.5"><ellipse cx="42" cy="52" rx="24" ry="19"/><ellipse cx="70" cy="34" rx="12" ry="10"/><ellipse cx="32" cy="82" rx="13" ry="10"/></g><circle cx="40" cy="50" r="6" fill="#c9a24a"/><circle cx="70" cy="34" r="3" fill="#c9a24a"/>',
+mold:'<path d="M10 90q20-8 40 0t40 0" stroke="#7aa36a" stroke-width="4" fill="none"/><path d="M50 90V42M50 64L30 40M50 72l22-28M30 40V24M72 44V26" stroke="#7aa36a" stroke-width="3" fill="none"/><g fill="#3c3a52"><circle cx="50" cy="34" r="9"/><circle cx="30" cy="18" r="8"/><circle cx="72" cy="20" r="8"/></g><g fill="#9b98c2"><circle cx="47" cy="31" r="1.6"/><circle cx="53" cy="36" r="1.6"/><circle cx="28" cy="16" r="1.6"/><circle cx="74" cy="22" r="1.6"/></g>',
+virus:'<polygon points="50,6 69,17 69,39 50,50 31,39 31,17" fill="#a98bea" stroke="#5a3fa8" stroke-width="2.5"/><path d="M31 17L50 28 69 17M50 28v22" stroke="#5a3fa8" stroke-width="1.5" fill="none"/><rect x="46" y="50" width="8" height="26" rx="1" fill="#5a3fa8"/><rect x="39" y="75" width="22" height="5" rx="1" fill="#5a3fa8"/><path d="M41 80L26 94M59 80l15 14M46 80l-6 15M54 80l6 15" stroke="#5a3fa8" stroke-width="3" stroke-linecap="round"/>',
+yogurt:'<path d="M60 30L82 6" stroke="#a7a3b8" stroke-width="5" stroke-linecap="round"/><path d="M22 36h56l-7 50a6 6 0 0 1-6 5H35a6 6 0 0 1-6-5z" fill="#fff" stroke="#4aa3c9" stroke-width="3"/><rect x="26" y="56" width="48" height="14" fill="#cdeaf7"/><ellipse cx="50" cy="36" rx="28" ry="7" fill="#fbf7ff" stroke="#4aa3c9" stroke-width="3"/><circle cx="42" cy="34" r="4" fill="#e23b6a"/><circle cx="52" cy="37" r="3.5" fill="#7a3fb5"/>',
+mushroom:'<path d="M40 52h20l5 36H35z" fill="#f6ead2" stroke="#d9c7a3" stroke-width="2"/><path d="M12 54C12 28 30 12 50 12s38 16 38 42z" fill="#d8573c"/><g fill="#fff"><circle cx="34" cy="32" r="6"/><circle cx="58" cy="24" r="5"/><circle cx="70" cy="42" r="5"/><circle cx="46" cy="44" r="4"/></g>',
+cheese:'<path d="M10 50L88 30v46H10z" fill="#ffd54a" stroke="#d9a81e" stroke-width="2.5"/><path d="M10 50h78" stroke="#d9a81e" stroke-width="2"/><g fill="#e8b52a"><circle cx="30" cy="64" r="6"/><circle cx="56" cy="58" r="4"/><circle cx="72" cy="68" r="5"/><circle cx="46" cy="70" r="3"/><circle cx="62" cy="42" r="3"/></g>',
+vinegar:'<rect x="43" y="4" width="14" height="7" rx="2" fill="#a88a2a"/><path d="M44 10h12v16c10 6 14 12 14 22v38a4 4 0 0 1-4 4H34a4 4 0 0 1-4-4V48c0-10 4-16 14-22z" fill="#f7eab8" stroke="#a88a2a" stroke-width="2.5"/><rect x="32" y="54" width="36" height="20" rx="2" fill="#fff" stroke="#a88a2a" stroke-width="1.5"/><text x="50" y="67" font-size="8.5" text-anchor="middle" fill="#7a5f12" font-family="Sarabun,sans-serif" font-weight="600">CH₃COOH</text>',
+kimchi:'<rect x="24" y="18" width="52" height="13" rx="3" fill="#c0392b"/><rect x="20" y="30" width="60" height="60" rx="10" fill="#eef6f8" stroke="#8fb0b8" stroke-width="2"/><path d="M24 50q13-8 26 0t26 0v30a6 6 0 0 1-6 6H30a6 6 0 0 1-6-6z" fill="#e2552f"/><path d="M34 58q8 7 4 20M52 56q6 9 0 22M66 60q-4 9 2 18" stroke="#f7d9a8" stroke-width="3.5" fill="none" stroke-linecap="round"/>',
+antibiotic:'<g transform="rotate(-35 46 50)"><rect x="12" y="36" width="68" height="28" rx="14" fill="#fff" stroke="#3b6fb6" stroke-width="2.5"/><path d="M46 36H26a14 14 0 0 0 0 28h20z" fill="#3b6fb6"/></g><circle cx="78" cy="78" r="10" fill="#ff4f8b"/><path d="M71 78h14" stroke="#fff" stroke-width="2.5"/><circle cx="24" cy="84" r="6" fill="#ffe9a8" stroke="#d9a81e" stroke-width="2"/>'
+};
+const D=[
+['bread','Bread','ขนมปัง','Saccharomyces cerevisiae','ยีสต์ขนมปังหมักน้ำตาลในแป้ง ได้ก๊าซคาร์บอนไดออกไซด์ที่ทำให้โดว์ขึ้นฟู ส่วนเอทานอลที่เกิดร่วมด้วยจะระเหยไปตอนอบ'],
+['milk','Milk','นม','Lactic acid bacteria','นมเป็นอาหารชั้นดีของจุลินทรีย์ จึงต้องผ่านการพาสเจอไรซ์ (เช่น 72 °C 15 วินาที) เพื่อทำลายเชื้อก่อโรค และเป็นวัตถุดิบตั้งต้นของโยเกิร์ตและชีส'],
+['beer','Beer','เบียร์','S. cerevisiae / S. pastorianus','ยีสต์หมักน้ำตาลจากข้าวมอลต์ให้เป็นเอทานอลและ CO₂ เบียร์ประเภทเอลใช้ยีสต์หมักผิวบน ส่วนลาเกอร์ใช้ยีสต์หมักก้นถังที่อุณหภูมิต่ำกว่า'],
+['wine','Wine','ไวน์','Saccharomyces + Oenococcus oeni','ยีสต์หมักน้ำองุ่นให้เป็นแอลกอฮอล์ ต่อมาแบคทีเรีย Oenococcus oeni เปลี่ยนกรดมาลิกเป็นกรดแลกติก (malolactic fermentation) ทำให้ไวน์รสนุ่มขึ้น'],
+['microscope','Microscope','กล้องจุลทรรศน์','Antonie van Leeuwenhoek','เลเวนฮุกเป็นคนแรกที่เห็นจุลินทรีย์ในช่วงทศวรรษ 1670 กล้องจุลทรรศน์แบบใช้แสงในปัจจุบันขยายได้ราว 1,000 เท่าด้วยเลนส์ใกล้วัตถุชนิดจุ่มน้ำมัน'],
+['bacteria','Bacteria','แบคทีเรีย','Prokaryote','แบคทีเรียเป็นเซลล์โพรแคริโอต ไม่มีเยื่อหุ้มนิวเคลียส ขนาดราว 0.5–5 ไมโครเมตร รูปร่างหลักมีทรงกลม (coccus) ท่อน (bacillus) และเกลียว (spirillum)'],
+['yeast','Yeast','ยีสต์','Unicellular fungus','ยีสต์เป็นราเซลล์เดียวชนิดยูแคริโอต ส่วนใหญ่สืบพันธุ์แบบแตกหน่อ (budding) เป็นตัวหลักในการทำขนมปัง เบียร์ ไวน์ และสาโท'],
+['mold','Mold','ราสาย','Aspergillus oryzae','ราสายเจริญเป็นเส้นใย (hypha) รวมกันเป็นไมซีเลียม Aspergillus oryzae ใช้ทำ “โคจิ” สำหรับหมักซีอิ๊ว เต้าเจี้ยว และสาเก'],
+['virus','Virus','ไวรัส','Bacteriophage','ไวรัสไม่ใช่เซลล์ ต้องเพิ่มจำนวนในเซลล์เจ้าบ้านเท่านั้น แบคทีริโอฟาจคือไวรัสที่ติดเชื้อแบคทีเรีย และถูกศึกษาเพื่อใช้รักษาเชื้อดื้อยา (phage therapy)'],
+['yogurt','Yogurt','โยเกิร์ต','L. bulgaricus + S. thermophilus','แบคทีเรียกรดแลกติกสองชนิดนี้เปลี่ยนแลกโทสในนมเป็นกรดแลกติก ค่า pH ที่ลดลงทำให้โปรตีนเคซีนจับตัวเป็นเนื้อข้นและมีรสเปรี้ยว'],
+['mushroom','Mushroom','เห็ด','Basidiomycota','ดอกเห็ดคือโครงสร้างสร้างสปอร์ของรา เห็ดนางฟ้า (Pleurotus) เพาะได้บนก้อนขี้เลื่อย เพราะราย่อยเซลลูโลสและลิกนินได้ เป็นผู้ย่อยสลายสำคัญในธรรมชาติ'],
+['cheese','Cheese','ชีส','Penicillium & Propionibacterium','ชีสได้จากการให้แบคทีเรียกรดแลกติกและเรนเนตทำให้นมจับตัว Penicillium roqueforti ให้ลายฟ้าในบลูชีส ส่วน Propionibacterium สร้าง CO₂ เป็นรูในชีสสวิส'],
+['vinegar','Vinegar','น้ำส้มสายชู','Acetobacter','น้ำส้มสายชูหมักผลิตสองขั้นตอน: ยีสต์เปลี่ยนน้ำตาลเป็นเอทานอล แล้ว Acetobacter ออกซิไดซ์เอทานอลเป็นกรดแอซีติก (CH₃COOH)'],
+['kimchi','Kimchi','กิมจิ','Leuconostoc mesenteroides','กิมจิเป็นผักดองแบบหมักกรดแลกติก Leuconostoc เริ่มหมักก่อน แล้ว Lactobacillus ตามมาทำให้เปรี้ยวขึ้น หลักการเดียวกับผักกาดดองและแหนมของไทย'],
+['antibiotic','Antibiotic','ยาปฏิชีวนะ','Penicillium & Streptomyces','ปี 1928 อเล็กซานเดอร์ เฟลมมิง พบว่าราเพนิซิลเลียมยับยั้งแบคทีเรียได้ จนเกิดยาเพนิซิลลิน ยาปฏิชีวนะจำนวนมาก เช่น สเตรปโตมัยซิน ได้จากแบคทีเรีย Streptomyces']
+];
+const P={
+bread:['S_cerevisiae_under_DIC_microscopy.jpg','เซลล์ Saccharomyces cerevisiae ภายใต้กล้อง DIC (เลนส์ 100×)'],
+milk:['20101212_200110_LactobacillusAcidophilus.jpg','Lactobacillus acidophilus แบคทีเรียกรดแลกติก ย้อมแกรม (Bob Blaylock)'],
+beer:['20100911_232323_Yeast_Live.jpg','ยีสต์ S. cerevisiae ที่ยังมีชีวิต เลนส์ 100× (Bob Blaylock)'],
+wine:['O._oeni.jpg','Oenococcus oeni แบคทีเรียที่ทำ malolactic fermentation ในไวน์'],
+microscope:['Leeuwenhoek_Microscope.png','แบบจำลองกล้องจุลทรรศน์เลนส์เดี่ยวของเลเวนฮุก (Jeroen Rouwkema)'],
+bacteria:['E._coli_Bacteria_(7316101966).jpg','Escherichia coli ภาพจากกล้องจุลทรรศน์อิเล็กตรอนแบบส่องกราด (NIAID)'],
+yeast:['Yeast_(257_11).jpg','ยีสต์ Saccharomyces cerevisiae แบบ bright field (J. Reischig)'],
+mold:['Aspergillus_oryzae.jpg','ก้านชูสปอร์ (conidiophore) และโคนิเดียของ Aspergillus oryzae (Yulianna.x)'],
+virus:['Phage.jpg','แบคทีริโอฟาจเกาะผนังเซลล์แบคทีเรีย กำลังขยาย ~200,000 เท่า (Graham Beards)'],
+yogurt:['20101210_014809_LactobacillusBulgaricus.jpg','แบคทีเรีย (น่าจะเป็น L. bulgaricus) จากโยเกิร์ต เลนส์ 100× (Bob Blaylock)'],
+mushroom:['Pleurotus_ostreatus_Eglinton.JPG','ดอกเห็ดนางรม Pleurotus ostreatus (Roger Griffith)'],
+cheese:['Penicillium_roqueforti._makro._II.JPG','ลายราสีฟ้าของ Penicillium roqueforti ในเนื้อชีสโรกฟอร์ (Okin)'],
+vinegar:['Mycoderma_aceti_in_vinegar._Wellcome_M0008824.jpg','ภาพวาด "Mycoderma aceti" (ชื่อเดิมของแบคทีเรียกรดน้ำส้ม) จากงานของปาสเตอร์ (Wellcome Collection)'],
+kimchi:['Leuconostoc_mesenteroides_Gram_Staining.jpg','Leuconostoc mesenteroides ย้อมแกรม เป็นแกรมบวกรูปกลม (Ajay Kumar Chaurasiya)'],
+antibiotic:['Penicillium_labeled.jpg','Penicillium sp. พร้อมป้ายชื่อ hypha, conidiophore, phialide, conidia (Y_tambe)']
+};
+const fileUrl=f=>'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(f)+'?width=640';
+const pageUrl=f=>'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(f);
+const svg=k=>`<svg viewBox="0 0 100 100" aria-hidden="true">${S[k]}</svg>`;
+const $=id=>document.getElementById(id);
+const board=$('board');
+let first=null,lock=false,moves=0,found=0,t0=0,tick=null,learned=[],N=15,over=false;
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+const secs=()=>t0?Math.floor((Date.now()-t0)/1000):0;
+function best(){try{return JSON.parse(localStorage.getItem('mmBest'+N))}catch(e){return null}}
+try{const c=localStorage.getItem('mmCount');if(c>=12&&c<=15)$('count').value=c}catch(e){}
+function deal(){
+  N=+$('count').value;
+  const pick=D.map((d,i)=>i);
+  for(let k=pick.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[pick[k],pick[j]]=[pick[j],pick[k]]}
+  const cards=[];
+  pick.slice(0,N).forEach(i=>{cards.push({i,lang:'en'},{i,lang:'th'})});
+  for(let k=cards.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[cards[k],cards[j]]=[cards[j],cards[k]]}
+  board.innerHTML=cards.map((c,n)=>{const d=D[c.i];return `<button class="card" type="button" data-i="${c.i}" aria-label="ไพ่ใบที่ ${n+1}"><div class="in"><div class="f back">${['12% 18%','80% 14%','16% 84%','84% 82%'].map(p=>`<i style="left:${p.split(' ')[0]};top:${p.split(' ')[1]}"></i>`).join('')}<span>?</span></div><div class="f front"><em class="${c.lang}">${c.lang.toUpperCase()}</em>${svg(d[0])}<b>${c.lang==='en'?d[1]:d[2]}</b></div></div></button>`}).join('');
+  first=null;lock=false;over=false;moves=0;found=0;t0=0;learned=[];clearInterval(tick);
+  $('moves').textContent=0;$('pairs').textContent='0/'+N;$('time').textContent='0:00';
+  $('wT').textContent='เก่งมาก! จับครบทั้ง '+N+' คู่';board.setAttribute('aria-label','กระดานไพ่ '+N*2+' ใบ');
+  $('chips').innerHTML='';$('lp').style.display='';
+}
+function showFact(i){
+  const d=D[i],p=P[d[0]],img=$('fImg');
+  $('fP').classList.remove('off');$('fI').style.display='none';$('fN').style.display='none';
+  img.onerror=()=>{$('fP').classList.add('off');$('fI').style.display='';$('fN').style.display=''};
+  img.src=fileUrl(p[0]);img.alt='ภาพจริง: '+p[1];
+  $('fCap').textContent=p[1];$('fSrc').href=pageUrl(p[0]);
+  $('fI').innerHTML=svg(d[0]);$('fT').textContent=d[1]+' · '+d[2];$('fM').textContent=d[3];$('fD').textContent=d[4];
+  $('fact').classList.add('show');$('fB').focus();
+}
+function win(){
+  clearInterval(tick);
+  const s=secs(),b=best(),nb=!b||moves<b.m||(moves===b.m&&s<b.s)?{m:moves,s}:b;
+  try{localStorage.setItem('mmBest'+N,JSON.stringify(nb))}catch(e){}
+  const st=moves<=Math.round(N*1.5)?3:moves<=N*2?2:1;
+  $('wS').textContent='★'.repeat(st)+'☆'.repeat(3-st);
+  $('wM').textContent=moves;$('wTi').textContent=fmt(s);$('wB').textContent=nb.m+' ครั้ง';
+  $('win').classList.add('show');$('wA').focus();
+}
+board.addEventListener('click',e=>{
+  const c=e.target.closest('.card');
+  if(!c||lock||c===first||c.classList.contains('done'))return;
+  if(!t0){t0=Date.now();tick=setInterval(()=>{$('time').textContent=fmt(secs())},500)}
+  c.classList.add('open');
+  if(!first){first=c;return}
+  moves++;$('moves').textContent=moves;
+  const a=first,b=c;first=null;
+  if(a.dataset.i===b.dataset.i){
+    lock=true;
+    setTimeout(()=>{
+      a.classList.add('done');b.classList.add('done');a.classList.remove('open');b.classList.remove('open');
+      found++;$('pairs').textContent=found+'/'+N;
+      const i=+a.dataset.i;learned.push(i);$('lp').style.display='none';
+      $('chips').insertAdjacentHTML('beforeend',`<button type="button" data-i="${i}">${D[i][1]} · ${D[i][2]}</button>`);
+      showFact(i);lock=false;
+    },500);
+  }else{
+    lock=true;
+    setTimeout(()=>{a.classList.add('bad');b.classList.add('bad')},450);
+    setTimeout(()=>{a.classList.remove('open','bad');b.classList.remove('open','bad');lock=false},1100);
+  }
+});
+$('fB').addEventListener('click',()=>{$('fact').classList.remove('show');if(found===N&&!over){over=true;win()}});
+$('count').addEventListener('change',()=>{try{localStorage.setItem('mmCount',$('count').value)}catch(e){}deal()});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showFact(+b.dataset.i)});
+$('restart').addEventListener('click',deal);
+$('wA').addEventListener('click',()=>{$('win').classList.remove('show');deal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('fact').classList.contains('show'))$('fB').click()});
+deal();
+}
+</script>
+</body>
+</html>
