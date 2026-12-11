@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>จับให้ได้ถ้านายแน่จริง</title>
-<meta name="claude:search" content="A microbiology memory match card game with 12 to 15 selectable pairs (24–30 cards). Players flip two cards at a time to pair an English-labelled picture with the same picture labelled in Thai, such as Bread and ขนมปัง or Yeast and ยีสต์. Each match opens a short Thai explanation of the microbes involved. Styled like a Gram stain, with crystal-violet ground, safranin-pink accents and petri-dish card backs.">
+<meta name="claude:search" content="A microbiology memory match card game with 12 to 15 selectable pairs (24–30 cards). Each card back shows a number so a whole class can call out picks. Players flip two cards at a time to pair an English-labelled picture with the same picture labelled in Thai, such as Bread and ขนมปัง or Yeast and ยีสต์. Each match opens a short Thai explanation of the microbes involved. Styled like a Gram stain, with crystal-violet ground, safranin-pink accents and petri-dish card backs.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@500;600&family=Sarabun:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
@@ -61,7 +61,8 @@ main{max-width:1100px;margin:auto;padding:20px 16px 40px}
 .card.open .in,.card.done .in{transform:rotateY(180deg)}
 .f{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .back{background:radial-gradient(circle at 50% 50%,var(--agar) 0 38%,#f3cf6c 39% 41%,#d9c3ff 42% 46%,transparent 47%),repeating-linear-gradient(45deg,#4b2a9a 0 8px,#432489 8px 16px);box-shadow:0 3px 0 #1a0b3d}
-.back span{font:600 clamp(18px,3.4vw,30px) Mitr,sans-serif;color:#7b3fb5}
+.back span{font:600 clamp(22px,5vw,46px)/1 Mitr,sans-serif;color:#5b2fb0;font-variant-numeric:tabular-nums;position:relative}
+.front .no{position:absolute;top:6px;left:7px;text-decoration:none;font:600 13px/1 Mitr,sans-serif;color:#fff;background:#5b2fb0;border-radius:6px;padding:3px 6px}
 .back i{position:absolute;width:7%;aspect-ratio:1;border-radius:50%;background:var(--pink);opacity:.8}
 .front{background:var(--card);color:var(--cardink);transform:rotateY(180deg);padding:8% 6% 6%;box-shadow:0 3px 0 #1a0b3d}
 .front svg{width:82%;flex:1;min-height:0}
@@ -71,7 +72,7 @@ main{max-width:1100px;margin:auto;padding:20px 16px 40px}
 .card.done .front{background:#fff;box-shadow:0 0 0 3px var(--pink),0 3px 0 #1a0b3d}
 .card.bad .front{animation:shake .4s}
 @keyframes shake{25%{translate:-4px}75%{translate:4px}}
-@media(max-width:620px){.front em{display:none}.front{padding:10% 4% 6%}}
+@media(max-width:620px){.front em{display:none}.front .no{top:4px;left:4px;padding:2px 4px}.front{padding:10% 4% 6%}}
 </style>
 <main>
   <div id="board" aria-label="กระดานไพ่ 30 ใบ"></div>
@@ -208,7 +209,7 @@ function deal(){
   const cards=[];
   pick.slice(0,N).forEach(i=>{cards.push({i,lang:'en'},{i,lang:'th'})});
   for(let k=cards.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[cards[k],cards[j]]=[cards[j],cards[k]]}
-  board.innerHTML=cards.map((c,n)=>{const d=D[c.i];return `<button class="card" type="button" data-i="${c.i}" aria-label="ไพ่ใบที่ ${n+1}"><div class="in"><div class="f back">${['12% 18%','80% 14%','16% 84%','84% 82%'].map(p=>`<i style="left:${p.split(' ')[0]};top:${p.split(' ')[1]}"></i>`).join('')}<span>?</span></div><div class="f front"><em class="${c.lang}">${c.lang.toUpperCase()}</em>${svg(d[0])}<b>${c.lang==='en'?d[1]:d[2]}</b></div></div></button>`}).join('');
+  board.innerHTML=cards.map((c,n)=>{const d=D[c.i];return `<button class="card" type="button" data-i="${c.i}" aria-label="ไพ่ใบที่ ${n+1}"><div class="in"><div class="f back">${['12% 18%','80% 14%','16% 84%','84% 82%'].map(p=>`<i style="left:${p.split(' ')[0]};top:${p.split(' ')[1]}"></i>`).join('')}<span>${n+1}</span></div><div class="f front"><s class="no">${n+1}</s><em class="${c.lang}">${c.lang.toUpperCase()}</em>${svg(d[0])}<b>${c.lang==='en'?d[1]:d[2]}</b></div></div></button>`}).join('');
   first=null;lock=false;over=false;moves=0;found=0;t0=0;learned=[];clearInterval(tick);
   $('moves').textContent=0;$('pairs').textContent='0/'+N;$('time').textContent='0:00';
   $('wT').textContent='เก่งมาก! จับครบทั้ง '+N+' คู่';board.setAttribute('aria-label','กระดานไพ่ '+N*2+' ใบ');
