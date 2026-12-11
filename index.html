@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>เกมจุลชีววิทยา</title>
-<meta name="claude:search" content="A hub of two microbiology classroom games. Memory Match: 12 to 15 numbered card pairs that pair English-labelled pictures such as Bread or Yeast with their Thai translations, each match opening a short fact with a real micrograph. Lab Detective: read a food-poisoning case, order up to three lab tests such as Gram stain, catalase, oxidase or MacConkey agar shown as drawn petri dishes and slides, then identify one of five bacteria for points. Gram-stain violet styling, built for phones and projectors.">
+<meta name="claude:search" content="A hub of two microbiology classroom games. Memory Match: 12 to 15 numbered card pairs that pair English-labelled pictures such as Bread or Yeast with their Thai translations, each match opening a short fact with a real micrograph. Lab Detective: read a clinical case, order up to four lab tests such as Gram stain, catalase, oxidase, urease, indole, motility or MacConkey and XLD agar shown as drawn petri dishes, tubes and slides, then identify one of ten bacteria including Enterobacterales, Acinetobacter baumannii and Pseudomonas aeruginosa. Gram-stain violet styling, built for phones and projectors.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@500;600&family=Sarabun:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
@@ -52,7 +52,7 @@ button:focus-visible,.card:focus-visible{outline:3px solid var(--agar);outline-o
       </a>
       <a class="game" href="#detective">
         <div class="art"><svg viewBox="0 0 320 180" aria-hidden="true"><circle cx="130" cy="92" r="64" fill="#e9eef2"/><circle cx="130" cy="92" r="56" fill="#d6455f"/><g fill="#f4f0e6"><circle cx="104" cy="70" r="7"/><circle cx="140" cy="62" r="6"/><circle cx="118" cy="104" r="8"/><circle cx="154" cy="98" r="7"/><circle cx="132" cy="128" r="6"/></g><g fill="#222"><circle cx="104" cy="70" r="2.8"/><circle cx="118" cy="104" r="3"/><circle cx="154" cy="98" r="2.6"/></g><circle cx="206" cy="78" r="38" fill="rgb(255 255 255/.25)" stroke="#ffe9a8" stroke-width="10"/><path d="M232 106l38 38" stroke="#ffe9a8" stroke-width="14" stroke-linecap="round"/></svg></div>
-        <div class="tx"><h2>นักสืบวินิจฉัยเชื้อแบคทีเรีย<small>Microbiology Lab Detective</small></h2><p>อ่านประวัติผู้ป่วย เลือกส่งตรวจทางห้องปฏิบัติการได้ 3 รายการ แล้วระบุเชื้อก่อโรคจากผลที่ได้ ยิ่งใช้การทดสอบน้อย ยิ่งได้คะแนนมาก</p><span class="go">เล่นเกมนี้</span></div>
+        <div class="tx"><h2>นักสืบวินิจฉัยเชื้อแบคทีเรีย<small>Microbiology Lab Detective</small></h2><p>อ่านประวัติผู้ป่วย เลือกส่งตรวจทางห้องปฏิบัติการได้ 4 รายการ จาก 10 รายการ แล้วระบุเชื้อก่อโรคจาก 10 ชนิด ยิ่งใช้การทดสอบน้อย ยิ่งได้คะแนนมาก</p><span class="go">เล่นเกมนี้</span></div>
       </a>
     </div>
   </div>
@@ -207,8 +207,9 @@ main{max-width:1100px;margin:auto;padding:20px 16px 40px}
 .res svg{width:120px;height:120px}
 .res h3{font-size:17px;margin-bottom:4px}
 .res p{margin:0}
-.ans{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:10px;margin-top:14px}
-.ans button{border-radius:14px;background:#fff;color:#24124f;border:2px solid #d9ccff;font-style:italic;font-weight:500;min-height:52px}
+.ans{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:9px;margin-top:14px}
+.ans button{border-radius:14px;background:#fff;color:#24124f;border:2px solid #d9ccff;font-style:italic;font-weight:500;min-height:50px;padding:6px 14px;line-height:1.2}
+.ans button b{display:block;font:600 11px/1 Mitr,sans-serif;font-style:normal;color:#7b3fb5;margin-top:3px}
 .ans button:hover:not(:disabled){border-color:var(--pink)}
 .ans button.ok{background:#e3f7ea;border-color:#1f9d55;color:#145c33}
 .ans button.no{background:#ffe1ec;border-color:#c0225c;color:#8d1442}
@@ -398,19 +399,30 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const PTS=[[60,34],[36,50],[82,48],[50,72],[76,78],[30,80],[60,96],[92,70],[42,30],[70,58]];
 function plate(med,col,o={}){
   let g=`<circle cx="60" cy="60" r="57" fill="#e9eef2" stroke="#b8c4cc" stroke-width="2"/><circle cx="60" cy="60" r="50" fill="${med}"/>`;
-  if(!o.none)PTS.forEach(([x,y],i)=>{
-    const r=o.big?8:6-(i%3);
+  if(o.pig)g+=`<circle cx="60" cy="60" r="50" fill="${o.pig}" opacity=".6"/>`;
+  if(o.swarm){
+    for(let r=12;r<=46;r+=8)g+=`<circle cx="60" cy="60" r="${r}" fill="none" stroke="rgb(226 228 220/.8)" stroke-width="4.5"/>`;
+    g+=`<circle cx="60" cy="60" r="7" fill="#e2e4dc"/>`;
+  }else if(!o.none)PTS.forEach(([x,y],i)=>{
+    const r=o.muc?10:o.big?8:6-(i%3);
     if(o.dbl)g+=`<circle cx="${x}" cy="${y}" r="${r+8}" fill="rgb(255 225 225/.45)"/><circle cx="${x}" cy="${y}" r="${r+4}" fill="rgb(255 245 240/.8)"/>`;
     else if(o.halo)g+=`<circle cx="${x}" cy="${y}" r="${r+6}" fill="rgb(255 240 235/.7)"/>`;
     if(o.ring)g+=`<circle cx="${x}" cy="${y}" r="${r+4}" fill="${o.ring}"/>`;
     g+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${col}" stroke="rgb(0 0 0/.15)"/>`;
+    if(o.muc)g+=`<circle cx="${x-3}" cy="${y-3}" r="${r*.35}" fill="rgb(255 255 255/.55)"/>`;
     if(o.black)g+=`<circle cx="${x}" cy="${y}" r="${r*.45}" fill="#1d1a1a"/>`;
+    if(o.sheen)g+=`<circle cx="${x}" cy="${y}" r="${r*.6}" fill="#5d7a4a" opacity=".8"/>`;
   });
   return `<svg viewBox="0 0 120 120" aria-hidden="true">${g}<path d="M30 22a42 42 0 0 1 30-10" stroke="#fff" stroke-width="3" fill="none" opacity=".6" stroke-linecap="round"/></svg>`;
 }
 function gram(k){
   let g='<circle cx="60" cy="60" r="56" fill="#f5eee4" stroke="#cbbfae" stroke-width="2"/>';
-  if(k==='gnr')PTS.concat([[46,58],[86,90]]).forEach(([x,y],i)=>g+=`<rect x="${x-7}" y="${y-3}" width="14" height="6" rx="3" fill="#e2558a" transform="rotate(${i*37%180} ${x} ${y})"/>`);
+  if(k==='gnr'||k==='cap')PTS.concat([[46,58],[86,90]]).forEach(([x,y],i)=>{
+    if(k==='cap')g+=`<rect x="${x-11}" y="${y-7}" width="22" height="14" rx="7" fill="#fdf7f0" stroke="#e8d9c8" stroke-width="1.5" transform="rotate(${i*37%180} ${x} ${y})"/>`;
+    g+=`<rect x="${x-7}" y="${y-3}" width="14" height="6" rx="3" fill="#e2558a" transform="rotate(${i*37%180} ${x} ${y})"/>`;
+  });
+  if(k==='ccb')[[40,44],[72,40],[46,78],[80,74],[60,98],[92,56]].forEach(([x,y],i)=>{const a=i*31%180;
+    g+=`<g transform="rotate(${a} ${x} ${y})"><ellipse cx="${x-4}" cy="${y}" rx="4.6" ry="3.8" fill="#e2558a"/><ellipse cx="${x+4}" cy="${y}" rx="4.6" ry="3.8" fill="#e2558a"/></g>`});
   if(k==='gpc')[[44,44],[78,52],[52,82],[84,84]].forEach(([cx,cy])=>[[0,0],[7,1],[3,6],[-5,5],[-3,-6],[5,-6],[10,8],[-8,-1]].forEach(([dx,dy])=>g+=`<circle cx="${cx+dx}" cy="${cy+dy}" r="3.6" fill="#4b2a9a"/>`));
   if(k==='gpr')[[36,42,20],[70,36,-15],[48,74,60],[84,70,10],[64,94,-40],[30,90,90]].forEach(([x,y,a])=>g+=`<rect x="${x-11}" y="${y-4.5}" width="22" height="9" rx="1.5" fill="#4b2a9a" transform="rotate(${a} ${x} ${y})"/>`);
   return `<svg viewBox="0 0 120 120" aria-hidden="true">${g}</svg>`;
@@ -423,6 +435,30 @@ function cat(pos){
 function ox(pos){
   return `<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="22" y="22" width="76" height="76" rx="4" fill="#fbf8ef" stroke="#cbbfae" stroke-width="2"/><circle cx="60" cy="60" r="18" fill="${pos?'#3b1d7a':'#f1ead8'}"/><circle cx="60" cy="60" r="8" fill="${pos?'#2a1258':'#e8dcc0'}"/><text x="60" y="112" text-anchor="middle" font-size="11" fill="#5d4f80" font-family="Sarabun,sans-serif">กระดาษชุบ oxidase</text></svg>`;
 }
+function tube(slant,butt,label,extra){
+  return `<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M44 8h32v86a16 16 0 0 1-32 0z" fill="#eef4f7" stroke="#9fb8c4" stroke-width="2"/><path d="M45 46h30v48a15 15 0 0 1-30 0z" fill="${butt}"/><path d="M45 20h30v26l-30 12z" fill="${slant}"/>${extra||''}<text x="60" y="114" text-anchor="middle" font-size="11" fill="#5d4f80" font-family="Sarabun,sans-serif">${label}</text></svg>`;
+}
+const urea=pos=>tube(pos?'#d6457f':'#e8a94a',pos?'#d6457f':'#e8a94a','Urea slant');
+const ind=pos=>`<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M44 8h32v86a16 16 0 0 1-32 0z" fill="#eef4f7" stroke="#9fb8c4" stroke-width="2"/><path d="M45 40h30v54a15 15 0 0 1-30 0z" fill="#e4d9bd"/><path d="M45 20h30v20H45z" fill="${pos?'#cf2b4a':'#ead9a8'}"/><text x="60" y="114" text-anchor="middle" font-size="11" fill="#5d4f80" font-family="Sarabun,sans-serif">Indole (Kovac's)</text></svg>`;
+function motil(k){
+  let m='';
+  if(k==='y')m='<path d="M60 26v62" stroke="#4b2a9a" stroke-width="4"/><ellipse cx="60" cy="58" rx="24" ry="34" fill="#9b7fd4" opacity=".45"/>';
+  if(k==='n')m='<path d="M60 26v62" stroke="#4b2a9a" stroke-width="7" stroke-linecap="round"/>';
+  return `<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M36 8h48v86a24 24 0 0 1-48 0z" fill="#f3f7e9" stroke="#9fb8c4" stroke-width="2"/>${m}<text x="60" y="114" text-anchor="middle" font-size="11" fill="#5d4f80" font-family="Sarabun,sans-serif">Motility (SIM)</text></svg>`;
+}
+const NOAIR=['ไม่เจริญ (หลอดนี้บ่มแบบใช้ออกซิเจน)',()=>tube('#e8e2d2','#e8e2d2','ไม่มีเชื้อขึ้น')];
+const NOGP=['ไม่เจริญ เพราะ bile salts และ crystal violet ยับยั้งแบคทีเรียแกรมบวก',()=>plate('#e4877f','',{none:1})];
+const NOGPX=['ไม่เจริญ เพราะ XLD มีเกลือน้ำดีที่ยับยั้งแบคทีเรียแกรมบวก',()=>plate('#d6455f','',{none:1})];
+const NOSALT=['ไม่เจริญ เพราะเกลือ 7.5% ยับยั้งแบคทีเรียแกรมลบส่วนใหญ่',()=>plate('#e4877f','',{none:1})];
+const GNR=['Gram-negative rod: แท่งสั้นติดสีชมพู',()=>gram('gnr')];
+const CATP=['มีฟองก๊าซ → Catalase positive',()=>cat(1)];
+const OXN=['ไม่เปลี่ยนสี → Oxidase negative',()=>ox(0)];
+const OXP=['เปลี่ยนเป็นม่วงเข้มภายใน 10 วินาที → Oxidase positive',()=>ox(1)];
+const UN=['สีส้มเหลืองเหมือนเดิม → Urease negative',()=>urea(0)];
+const IN=['ไม่มีวงสีแดง → Indole negative',()=>ind(0)];
+const IP=['เกิดวงสีแดงเชอร์รีที่ผิวหน้า → Indole positive',()=>ind(1)];
+const MY=['เชื้อกระจายขุ่นออกจากรอยเข็ม → Motile',()=>motil('y')];
+const MN=['เจริญเฉพาะตามรอยเข็ม อาหารรอบ ๆ ยังใส → Non-motile',()=>motil('n')];
 const TESTS=[
  ['gram','Gram stain','ย้อมแกรม ดูรูปร่างและการติดสี'],
  ['cat','Catalase test','หยด H₂O₂ ดูฟองก๊าซ'],
@@ -430,53 +466,85 @@ const TESTS=[
  ['bap','Blood agar (BAP)','ดูโคโลนีและการสลายเม็ดเลือด'],
  ['mac','MacConkey agar','แยกแกรมลบ ดูการหมักแลกโทส'],
  ['xld','XLD agar','เชื้อก่อโรคในลำไส้ ดู H₂S'],
- ['msa','Mannitol salt agar','ทนเกลือ ดูการหมัก mannitol']
+ ['msa','Mannitol salt agar','ทนเกลือ ดูการหมัก mannitol'],
+ ['urea','Urease test','ย่อยยูเรีย ดูสีชมพู'],
+ ['ind','Indole test','ย่อย tryptophan ดูวงแดง'],
+ ['mot','Motility (SIM)','ดูการเคลื่อนที่ในวุ้นกึ่งแข็ง']
 ];
 const O={
-SAL:{n:'Salmonella enterica',key:'Gram-negative rod · Catalase + · Oxidase − · ไม่หมักแลกโทสบน MacConkey · โคโลนีแดงจุดดำ (H₂S) บน XLD',
+SAL:{n:'Salmonella enterica',g:'Enterobacterales',key:'GNR · Oxidase − · NLF บน MacConkey · โคโลนีแดงจุดดำ (H₂S+) บน XLD · Urease − · Indole − · Motile',
  mech:'Salmonella บุกรุกเข้าเซลล์เยื่อบุลำไส้เล็กส่วนปลาย กระตุ้นการอักเสบของลำไส้ จึงมีไข้ ปวดท้อง และท้องเสีย (salmonellosis) อาการมักเริ่ม 6–72 ชั่วโมงหลังกินอาหารที่ปนเปื้อน',
  tip:'ปรุงไข่และเนื้อไก่ให้สุกทั่วถึง แยกเขียงและภาชนะของดิบกับของสุก',
- r:{gram:['Gram-negative rod: แท่งสั้นติดสีชมพู',()=>gram('gnr')],
-  cat:['มีฟองก๊าซ → Catalase positive',()=>cat(1)],
-  ox:['ไม่เปลี่ยนสี → Oxidase negative',()=>ox(0)],
+ r:{gram:GNR,cat:CATP,ox:OXN,msa:NOSALT,urea:UN,ind:IN,mot:MY,
   bap:['โคโลนีสีเทา ขอบเรียบ ไม่สลายเม็ดเลือดแดง (γ-hemolysis)',()=>plate('#b3233a','#d9d6cf')],
   mac:['โคโลนีไม่มีสี → ไม่หมักแลกโทส (non-lactose fermenter, NLF)',()=>plate('#e4877f','#f4ede3')],
-  xld:['โคโลนีสีแดงมีจุดดำตรงกลาง → สร้าง H₂S',()=>plate('#d6455f','#e66a7a',{black:1})],
-  msa:['ไม่เจริญ เพราะเกลือ 7.5% ยับยั้งแบคทีเรียแกรมลบส่วนใหญ่',()=>plate('#e4877f','',{none:1})]}},
-AER:{n:'Aeromonas hydrophila',key:'Gram-negative rod · Catalase + · Oxidase + (ต่างจาก Enterobacterales) · β-hemolysis บน BAP',
- mech:'Aeromonas พบมากในแหล่งน้ำจืดและสัตว์น้ำ เชื้อสร้างสารพิษหลายชนิด เช่น aerolysin ที่ทำลายเซลล์เยื่อบุลำไส้ ทำให้ถ่ายเป็นน้ำ ในผู้ที่ภูมิคุ้มกันต่ำอาจติดเชื้อที่แผลหรือในกระแสเลือดได้',
- tip:'ไม่กินปลาหรือสัตว์น้ำดิบ ต้มน้ำก่อนดื่มโดยเฉพาะช่วงน้ำท่วม',
- r:{gram:['Gram-negative rod: แท่งสั้นติดสีชมพู',()=>gram('gnr')],
-  cat:['มีฟองก๊าซ → Catalase positive',()=>cat(1)],
-  ox:['เปลี่ยนเป็นม่วงเข้มภายใน 10 วินาที → Oxidase positive',()=>ox(1)],
-  bap:['โคโลนีใหญ่สีเทา มีวงใสรอบโคโลนี (β-hemolysis)',()=>plate('#b3233a','#d9d6cf',{halo:1,big:1})],
-  mac:['โคโลนีไม่มีสีหรือชมพูจาง (หมักแลกโทสช้าหรือไม่หมัก)',()=>plate('#e4877f','#f2d9d6')],
-  xld:['โคโลนีสีเหลือง ไม่มีจุดดำ (หมักน้ำตาลได้ ไม่สร้าง H₂S)',()=>plate('#e8b04a','#f3d36b')],
-  msa:['ไม่เจริญ เพราะเกลือ 7.5% ยับยั้งแบคทีเรียแกรมลบส่วนใหญ่',()=>plate('#e4877f','',{none:1})]}},
-SAU:{n:'Staphylococcus aureus',key:'Gram-positive cocci in clusters · Catalase + · β-hemolysis · หมัก mannitol (เหลือง) บน MSA',
- mech:'S. aureus เพิ่มจำนวนในอาหารที่ปรุงแล้ววางทิ้งไว้ที่อุณหภูมิห้อง และสร้าง enterotoxin ไว้ในอาหารก่อนกิน สารพิษนี้ทนความร้อน การอุ่นซ้ำจึงไม่ช่วย อาการอาเจียนจึงเกิดเร็วภายใน 1–6 ชั่วโมง มักไม่มีไข้ เพราะเป็นอาหารเป็นพิษจากสารพิษ ไม่ใช่การติดเชื้อในลำไส้',
- tip:'เก็บอาหารปรุงสุกให้ร้อนเกิน 60 °C หรือแช่เย็นต่ำกว่า 5 °C ผู้ปรุงที่มีแผลที่มือต้องปิดแผลและสวมถุงมือ',
- r:{gram:['Gram-positive cocci: กลมติดสีม่วง เรียงเป็นกลุ่มคล้ายพวงองุ่น',()=>gram('gpc')],
-  cat:['มีฟองก๊าซ → Catalase positive (ใช้แยกจาก Streptococcus)',()=>cat(1)],
-  ox:['ไม่เปลี่ยนสี → Oxidase negative',()=>ox(0)],
-  bap:['โคโลนีสีครีมถึงเหลืองทอง มีวงใส (β-hemolysis)',()=>plate('#b3233a','#f3cf5a',{halo:1})],
-  mac:['ไม่เจริญ เพราะ bile salts และ crystal violet ยับยั้งแบคทีเรียแกรมบวก',()=>plate('#e4877f','',{none:1})],
-  xld:['ไม่เจริญ เพราะ XLD มีเกลือน้ำดีที่ยับยั้งแบคทีเรียแกรมบวก',()=>plate('#d6455f','',{none:1})],
-  msa:['โคโลนีสีเหลือง และอาหารเปลี่ยนจากแดงเป็นเหลือง → หมัก mannitol',()=>plate('#f0c64a','#f7e07a')]}},
-ECO:{n:'Escherichia coli',key:'Gram-negative rod · Catalase + · Oxidase − · หมักแลกโทส (ชมพู) บน MacConkey · ไม่มี H₂S',
+  xld:['โคโลนีสีแดงมีจุดดำตรงกลาง → สร้าง H₂S',()=>plate('#d6455f','#e66a7a',{black:1})]}},
+ECO:{n:'Escherichia coli',g:'Enterobacterales',key:'GNR · Oxidase − · LF ชมพูบน MacConkey · ไม่มี H₂S · Urease − · Indole + · Motile',
  mech:'E. coli ส่วนใหญ่เป็นเชื้อประจำถิ่นในลำไส้ แต่บางกลุ่มก่อโรค เช่น ETEC ซึ่งเป็นสาเหตุหลักของท้องเสียนักเดินทาง เชื้อเกาะเยื่อบุลำไส้และสร้างสารพิษที่ทำให้เซลล์หลั่งน้ำและเกลือแร่ออกมา จึงถ่ายเป็นน้ำ การยืนยันว่าเป็นกลุ่มก่อโรคต้องตรวจเพิ่ม เช่น serotyping หรือ PCR',
  tip:'ดื่มน้ำสะอาด ล้างผักให้สะอาด และล้างมือก่อนกินอาหาร',
- r:{gram:['Gram-negative rod: แท่งสั้นติดสีชมพู',()=>gram('gnr')],
-  cat:['มีฟองก๊าซ → Catalase positive',()=>cat(1)],
-  ox:['ไม่เปลี่ยนสี → Oxidase negative',()=>ox(0)],
+ r:{gram:GNR,cat:CATP,ox:OXN,msa:NOSALT,urea:UN,ind:IP,mot:MY,
   bap:['โคโลนีสีเทา ขอบเรียบ (บางสายพันธุ์มี β-hemolysis)',()=>plate('#b3233a','#d9d6cf')],
   mac:['โคโลนีสีชมพูเข้ม มีตะกอนเกลือน้ำดีรอบโคโลนี → หมักแลกโทส (LF)',()=>plate('#e4877f','#c2185b',{ring:'rgb(194 24 91/.35)'})],
-  xld:['โคโลนีสีเหลือง ไม่มีจุดดำ → หมักน้ำตาล ไม่สร้าง H₂S',()=>plate('#e8b04a','#f3d36b')],
-  msa:['ไม่เจริญ เพราะเกลือ 7.5% ยับยั้งแบคทีเรียแกรมลบส่วนใหญ่',()=>plate('#e4877f','',{none:1})]}},
-CPE:{n:'Clostridium perfringens',key:'Gram-positive rod ทรงกล่อง (boxcar) · Catalase − · Anaerobe · double-zone hemolysis บน BAP',
+  xld:['โคโลนีสีเหลือง ไม่มีจุดดำ → หมักน้ำตาล ไม่สร้าง H₂S',()=>plate('#e8b04a','#f3d36b')]}},
+KLE:{n:'Klebsiella pneumoniae',g:'Enterobacterales',key:'GNR มีแคปซูล · Oxidase − · LF โคโลนีเมือกเยิ้ม · Urease + (อ่อน) · Indole − · NON-motile',
+ mech:'K. pneumoniae มีแคปซูลหนาที่ช่วยต้านการถูกเม็ดเลือดขาวจับกิน จึงก่อปอดอักเสบที่เนื้อปอดถูกทำลายจนเสมหะข้นปนเลือดคล้ายเยลลี่ (currant-jelly sputum) พบบ่อยในผู้ป่วยเบาหวาน ผู้ติดสุรา และเป็นสาเหตุสำคัญของการติดเชื้อในโรงพยาบาล รวมถึงการติดเชื้อทางเดินปัสสาวะจากสายสวน',
+ tip:'ในโรงพยาบาลเน้นล้างมือ ดูแลสายสวนปัสสาวะอย่างถูกวิธี และถอดสายออกเมื่อไม่จำเป็น เพื่อลดการแพร่เชื้อดื้อยา',
+ r:{gram:['Gram-negative rod อ้วนสั้น ติดสีชมพู มีวงใสรอบตัวเชื้อ (แคปซูล)',()=>gram('cap')],
+  cat:CATP,ox:OXN,msa:NOSALT,ind:IN,mot:MN,
+  urea:['สีชมพูจาง ๆ หลัง 24 ชั่วโมง → Urease positive (อ่อน)',()=>urea(1)],
+  bap:['โคโลนีใหญ่ สีเทาขาว ผิวเมือกเยิ้มเป็นมัน ไหลเยิ้มติดห่วงเขี่ยเชื้อ (string test) ไม่สลายเม็ดเลือด',()=>plate('#b3233a','#dcd8cd',{muc:1})],
+  mac:['โคโลนีสีชมพู ผิวเมือกเยิ้ม นูนใหญ่ → หมักแลกโทส (LF)',()=>plate('#e4877f','#c2185b',{muc:1})],
+  xld:['โคโลนีสีเหลือง ผิวเมือก ไม่มีจุดดำ',()=>plate('#e8b04a','#f3d36b',{muc:1})]}},
+PRO:{n:'Proteus mirabilis',g:'Enterobacterales',key:'GNR · Oxidase − · swarming บน BAP · NLF · H₂S+ · Urease + แรงมาก · Indole − · Motile มาก',
+ mech:'P. mirabilis เคลื่อนที่ได้ดีมากและสร้างเอนไซม์ urease ที่แรง จึงย่อยยูเรียในปัสสาวะจนปัสสาวะเป็นด่าง เกิดการตกผลึกเป็นนิ่วชนิด struvite พบบ่อยในการติดเชื้อทางเดินปัสสาวะ โดยเฉพาะผู้ที่คาสายสวนปัสสาวะไว้นาน',
+ tip:'ดื่มน้ำให้เพียงพอ ไม่กลั้นปัสสาวะ และหลีกเลี่ยงการคาสายสวนปัสสาวะโดยไม่จำเป็น',
+ r:{gram:GNR,cat:CATP,ox:OXN,msa:NOSALT,ind:IN,mot:MY,
+  urea:['เปลี่ยนเป็นชมพูบานเย็นทั้งหลอดภายใน 1–2 ชั่วโมง → Urease positive อย่างแรง',()=>urea(1)],
+  bap:['ไม่เห็นโคโลนีเดี่ยว เชื้อคลานแผ่เป็นคลื่นซ้อนกันทั่วจาน (swarming motility)',()=>plate('#b3233a','',{swarm:1})],
+  mac:['โคโลนีไม่มีสี ไม่คลานแผ่ (เกลือน้ำดียับยั้ง swarming) → NLF',()=>plate('#e4877f','#f4ede3')],
+  xld:['โคโลนีสีเหลืองมีจุดดำตรงกลาง → สร้าง H₂S',()=>plate('#e8b04a','#f3d36b',{black:1})]}},
+SHI:{n:'Shigella sonnei',g:'Enterobacterales',key:'GNR · Oxidase − · NLF · XLD แดงแต่ไม่มีจุดดำ (H₂S−) · Urease − · Indole − · NON-motile',
+ mech:'Shigella บุกรุกเข้าเซลล์เยื่อบุลำไส้ใหญ่แล้วแพร่จากเซลล์หนึ่งไปอีกเซลล์ ทำให้เยื่อบุเป็นแผลและอักเสบ จึงถ่ายเป็นมูกเลือดและปวดเบ่ง (dysentery) เชื้อนี้ใช้ปริมาณน้อยมากก็ก่อโรคได้ จึงติดต่อจากคนสู่คนทางมือที่ไม่สะอาดได้ง่าย และมักระบาดในโรงเรียนอนุบาลหรือสถานรับเลี้ยงเด็ก',
+ tip:'ล้างมือด้วยสบู่หลังเข้าห้องน้ำและก่อนเตรียมอาหาร ผู้ที่มีอาการควรหยุดเตรียมอาหารให้ผู้อื่น',
+ r:{gram:GNR,cat:CATP,ox:OXN,msa:NOSALT,urea:UN,ind:IN,mot:MN,
+  bap:['โคโลนีสีเทา ขอบเรียบ ไม่สลายเม็ดเลือดแดง',()=>plate('#b3233a','#d9d6cf')],
+  mac:['โคโลนีไม่มีสี → NLF (S. sonnei หมักแลกโทสช้า จึงยังไม่เห็นสีที่ 24 ชั่วโมง)',()=>plate('#e4877f','#f4ede3')],
+  xld:['โคโลนีสีแดง ไม่มีจุดดำ → ไม่สร้าง H₂S (ต่างจาก Salmonella)',()=>plate('#d6455f','#e66a7a')]}},
+ACI:{n:'Acinetobacter baumannii',g:'Non-fermenter',key:'Gram-negative coccobacilli อยู่เป็นคู่ · Catalase + · Oxidase − · non-fermenter ซีดบน MacConkey · NON-motile',
+ mech:'A. baumannii ทนแห้งและอยู่บนพื้นผิวในโรงพยาบาลได้นาน จึงแพร่ผ่านมือบุคลากรและอุปกรณ์ เป็นสาเหตุสำคัญของปอดอักเสบจากเครื่องช่วยหายใจและการติดเชื้อในกระแสเลือดในหอผู้ป่วยวิกฤต เชื้อมักดื้อยาหลายขนาน จึงต้องอาศัยผลความไวต่อยาในการเลือกยารักษา',
+ tip:'ล้างมือและทำความสะอาดพื้นผิวรอบเตียงอย่างสม่ำเสมอ แยกผู้ป่วยที่พบเชื้อดื้อยา และถอดอุปกรณ์รุกล้ำเมื่อไม่จำเป็น',
+ r:{cat:CATP,ox:OXN,msa:NOSALT,urea:UN,ind:IN,mot:MN,
+  gram:['Gram-negative coccobacilli: รูปร่างกลมรี ติดสีชมพู มักอยู่เป็นคู่ (บางครั้งสีจางจนอ่านยาก)',()=>gram('ccb')],
+  bap:['โคโลนีกลมนูน สีขาวครีมทึบ ไม่สลายเม็ดเลือด',()=>plate('#b3233a','#efe9dd')],
+  mac:['โคโลนีไม่มีสีถึงม่วงจาง → ไม่หมักแลกโทส (non-fermenter)',()=>plate('#e4877f','#e3d7ea')],
+  xld:['เจริญได้ไม่ดี โคโลนีเล็กไม่มีสี ไม่มีจุดดำ',()=>plate('#d6455f','#e9dfd8',{big:0})]}},
+PSE:{n:'Pseudomonas aeruginosa',g:'Non-fermenter',key:'GNR · Oxidase + · non-fermenter · เม็ดสีเขียว กลิ่นคล้ายองุ่น · β-hemolysis · Motile',
+ mech:'P. aeruginosa เจริญได้ในน้ำและความชื้น จึงพบที่แผลไฟไหม้ ช่องหูชั้นนอกของคนที่หูเปียกบ่อย และอุปกรณ์การแพทย์ เชื้อสร้างเม็ดสี pyocyanin สีเขียวน้ำเงินและเอนไซม์ย่อยเนื้อเยื่อหลายชนิด ทำให้แผลลุกลาม หนองจึงมีสีเขียวและกลิ่นเฉพาะ และเชื้อมักดื้อยาหลายขนาน',
+ tip:'ดูแลแผลให้แห้งสะอาด เช็ดหูให้แห้งหลังว่ายน้ำ และไม่ใช้ภาชนะใส่น้ำหรืออุปกรณ์ที่ชื้นร่วมกัน',
+ r:{cat:CATP,ox:OXP,msa:NOSALT,urea:UN,ind:IN,mot:MY,gram:GNR,
+  bap:['โคโลนีแบน ขอบไม่เรียบ มีประกายโลหะ มีวงใส (β-hemolysis) อาหารรอบ ๆ ติดสีเขียว และมีกลิ่นคล้ายองุ่น',()=>plate('#8e8a3a','#c9cf9a',{halo:1,sheen:1,pig:'#6f8f3f'})],
+  mac:['โคโลนีไม่มีสี → ไม่หมักแลกโทส และอาจเห็นเม็ดสีเขียวแผ่ในอาหาร',()=>plate('#c08a63','#efe6d8',{pig:'#8aa05a'})],
+  xld:['โคโลนีสีชมพูจางถึงไม่มีสี ไม่มีจุดดำ',()=>plate('#d6455f','#e9dfd8')]}},
+AER:{n:'Aeromonas hydrophila',g:'Oxidase + GNR',key:'GNR · Catalase + · Oxidase + (ต่างจาก Enterobacterales) · β-hemolysis บน BAP · Indole + · Motile',
+ mech:'Aeromonas พบมากในแหล่งน้ำจืดและสัตว์น้ำ เชื้อสร้างสารพิษหลายชนิด เช่น aerolysin ที่ทำลายเซลล์เยื่อบุลำไส้ ทำให้ถ่ายเป็นน้ำ ในผู้ที่ภูมิคุ้มกันต่ำอาจติดเชื้อที่แผลหรือในกระแสเลือดได้',
+ tip:'ไม่กินปลาหรือสัตว์น้ำดิบ ต้มน้ำก่อนดื่มโดยเฉพาะช่วงน้ำท่วม',
+ r:{gram:GNR,cat:CATP,ox:OXP,msa:NOSALT,urea:UN,ind:IP,mot:MY,
+  bap:['โคโลนีใหญ่สีเทา มีวงใสรอบโคโลนี (β-hemolysis)',()=>plate('#b3233a','#d9d6cf',{halo:1,big:1})],
+  mac:['โคโลนีไม่มีสีหรือชมพูจาง (หมักแลกโทสช้าหรือไม่หมัก)',()=>plate('#e4877f','#f2d9d6')],
+  xld:['โคโลนีสีเหลือง ไม่มีจุดดำ (หมักน้ำตาลได้ ไม่สร้าง H₂S)',()=>plate('#e8b04a','#f3d36b')]}},
+SAU:{n:'Staphylococcus aureus',g:'Gram-positive',key:'Gram-positive cocci เป็นกลุ่ม · Catalase + · β-hemolysis · หมัก mannitol (เหลือง) บน MSA · NON-motile',
+ mech:'S. aureus เพิ่มจำนวนในอาหารที่ปรุงแล้ววางทิ้งไว้ที่อุณหภูมิห้อง และสร้าง enterotoxin ไว้ในอาหารก่อนกิน สารพิษนี้ทนความร้อน การอุ่นซ้ำจึงไม่ช่วย อาการอาเจียนจึงเกิดเร็วภายใน 1–6 ชั่วโมง มักไม่มีไข้ เพราะเป็นอาหารเป็นพิษจากสารพิษ ไม่ใช่การติดเชื้อในลำไส้',
+ tip:'เก็บอาหารปรุงสุกให้ร้อนเกิน 60 °C หรือแช่เย็นต่ำกว่า 5 °C ผู้ปรุงที่มีแผลที่มือต้องปิดแผลและสวมถุงมือ',
+ r:{cat:CATP,ox:OXN,mac:NOGP,xld:NOGPX,ind:IN,mot:MN,
+  gram:['Gram-positive cocci: กลมติดสีม่วง เรียงเป็นกลุ่มคล้ายพวงองุ่น',()=>gram('gpc')],
+  urea:['เปลี่ยนเป็นสีชมพู → Urease positive',()=>urea(1)],
+  bap:['โคโลนีสีครีมถึงเหลืองทอง มีวงใส (β-hemolysis)',()=>plate('#b3233a','#f3cf5a',{halo:1})],
+  msa:['โคโลนีสีเหลือง และอาหารเปลี่ยนจากแดงเป็นเหลือง → หมัก mannitol',()=>plate('#f0c64a','#f7e07a')]}},
+CPE:{n:'Clostridium perfringens',g:'Anaerobe',key:'Gram-positive rod ทรงกล่อง (boxcar) · Catalase − · Anaerobe · double-zone hemolysis · NON-motile',
  mech:'สปอร์ของ C. perfringens ทนความร้อนจากการปรุงอาหาร เมื่ออาหารหม้อใหญ่ค่อย ๆ เย็นลง สปอร์จะงอกและเชื้อเพิ่มจำนวนเร็ว เมื่อกินเข้าไป เชื้อสร้างสปอร์ในลำไส้และปล่อย enterotoxin ทำให้ปวดท้องบิดและท้องเสียภายใน 8–16 ชั่วโมง มักไม่มีไข้และไม่ค่อยอาเจียน',
  tip:'แบ่งอาหารหม้อใหญ่ใส่ภาชนะเล็กให้เย็นเร็ว และอุ่นให้ร้อนทั่วถึงก่อนเสิร์ฟ',
- r:{gram:['Gram-positive rod: แท่งใหญ่ติดสีม่วง ปลายตัดคล้ายกล่อง (boxcar) มักไม่เห็นสปอร์ในตัวอย่าง',()=>gram('gpr')],
+ r:{urea:NOAIR,ind:NOAIR,mot:NOAIR,
+  gram:['Gram-positive rod: แท่งใหญ่ติดสีม่วง ปลายตัดคล้ายกล่อง (boxcar) มักไม่เห็นสปอร์ในตัวอย่าง',()=>gram('gpr')],
   cat:['ไม่มีฟองก๊าซ → Catalase negative',()=>cat(0)],
   ox:['ไม่เปลี่ยนสี → Oxidase negative',()=>ox(0)],
   bap:['บ่มแบบไม่ใช้ออกซิเจน: โคโลนีสีเทา มีวงสลายเม็ดเลือด 2 ชั้น (double-zone hemolysis) ส่วนจานที่บ่มแบบใช้ออกซิเจนไม่มีเชื้อขึ้น',()=>plate('#b3233a','#cfcac0',{dbl:1})],
@@ -494,9 +562,19 @@ const CASES=[
  ['ECO','นักท่องเที่ยวต่างชาติ อายุ 28 ปี ดื่มน้ำใส่น้ำแข็งและกินผักสดจากร้านริมทาง','ประมาณ 2 วันหลังเดินทางมาถึง','ถ่ายเป็นน้ำ 5–6 ครั้งต่อวัน ปวดท้องบิด ไม่มีไข้','อุจจาระ'],
  ['ECO','นิสิตหญิง อายุ 19 ปี กินสลัดผักที่ล้างไม่สะอาดในค่ายอาสา','ประมาณ 1–2 วันหลังกิน','ถ่ายเหลวเป็นน้ำ ปวดท้อง ไข้ต่ำหรือไม่มีไข้','อุจจาระ'],
  ['CPE','ผู้ร่วมงานบุญ 30 คน กินแกงเขียวหวานหม้อใหญ่ที่ทำไว้ตั้งแต่คืนก่อน ปล่อยให้เย็นเองช้า ๆ แล้วอุ่นก่อนเสิร์ฟ','8–12 ชั่วโมงหลังกิน','ปวดท้องบิดรุนแรง ท้องเสีย ไม่ค่อยอาเจียน ไม่มีไข้','อาหารที่เหลือ'],
- ['CPE','พนักงานโรงงาน 20 คน กินสตูว์เนื้อจากโรงอาหารที่เก็บในหม้อใหญ่ทั้งวัน','ประมาณ 12 ชั่วโมงหลังกิน','ปวดท้อง ท้องเสียเป็นน้ำ หายเองใน 1 วัน','อาหารที่เหลือ']
+ ['CPE','พนักงานโรงงาน 20 คน กินสตูว์เนื้อจากโรงอาหารที่เก็บในหม้อใหญ่ทั้งวัน','ประมาณ 12 ชั่วโมงหลังกิน','ปวดท้อง ท้องเสียเป็นน้ำ หายเองใน 1 วัน','อาหารที่เหลือ'],
+ ['SHI','เด็กหญิง อายุ 4 ปี จากโรงเรียนอนุบาลที่มีเด็กป่วยพร้อมกัน 6 คนในสัปดาห์เดียว','ประมาณ 2 วัน','ไข้ ถ่ายเป็นมูกปนเลือดวันละหลายครั้ง ปวดเบ่งเวลาถ่าย','อุจจาระ'],
+ ['SHI','นิสิตชาย อายุ 20 ปี อยู่หอพักที่มีผู้ป่วยอาการเดียวกันหลายราย ใช้ห้องน้ำรวม','ประมาณ 2–3 วัน','ไข้ ปวดท้องน้อย ถ่ายอุจจาระปริมาณน้อยแต่บ่อย มีมูกเลือดปน','อุจจาระ'],
+ ['KLE','ผู้ป่วยชาย อายุ 58 ปี เป็นเบาหวานมานาน 10 ปี และดื่มสุราประจำ','ประมาณ 3 วัน','ไข้สูง หอบเหนื่อย ไอมีเสมหะข้นเหนียวสีน้ำตาลแดงคล้ายเยลลี่ ภาพรังสีทรวงอกพบฝ้าที่ปอดกลีบบนขวา','เสมหะ'],
+ ['KLE','ผู้ป่วยหญิง อายุ 72 ปี นอนโรงพยาบาลและคาสายสวนปัสสาวะมา 8 วัน','ประมาณ 1 วัน','ไข้ ปัสสาวะขุ่น ปวดบริเวณสีข้าง','ปัสสาวะจากสายสวน'],
+ ['PRO','ผู้ป่วยหญิง อายุ 65 ปี มีประวัติติดเชื้อทางเดินปัสสาวะซ้ำหลายครั้ง ตรวจพบนิ่วในไต','ประมาณ 3 วัน','ปัสสาวะแสบขัด ปัสสาวะขุ่นมีกลิ่นฉุนคล้ายแอมโมเนีย ตรวจปัสสาวะพบ pH 8.2','ปัสสาวะ'],
+ ['PRO','ผู้ป่วยชาย อายุ 78 ปี ติดเตียงและคาสายสวนปัสสาวะไว้นาน','ประมาณ 2 วัน','ไข้ต่ำ ปัสสาวะขุ่นมีตะกอน กลิ่นฉุน','ปัสสาวะจากสายสวน'],
+ ['ACI','ผู้ป่วยชาย อายุ 61 ปี อยู่หอผู้ป่วยวิกฤตและใช้เครื่องช่วยหายใจมา 10 วัน','เริ่มมีไข้ใหม่ในวันที่ 10 ของการนอนโรงพยาบาล','ไข้ เสมหะเพิ่มขึ้น ภาพรังสีทรวงอกพบฝ้าใหม่ที่ปอดทั้งสองข้าง','สิ่งส่งตรวจจากท่อช่วยหายใจ'],
+ ['ACI','ผู้ป่วยหญิง อายุ 54 ปี ใส่สายสวนหลอดเลือดดำส่วนกลางในหอผู้ป่วยวิกฤตมา 2 สัปดาห์','เริ่มมีไข้ในสัปดาห์ที่ 2','ไข้สูง หนาวสั่น ผิวหนังรอบตำแหน่งที่ใส่สายแดง','เลือดเพาะเชื้อ'],
+ ['PSE','ผู้ป่วยชาย อายุ 30 ปี ถูกไฟไหม้บริเวณแขนและลำตัว รักษาแผลในโรงพยาบาลมา 1 สัปดาห์','วันที่ 7 หลังเกิดแผล','แผลลุกลามมากขึ้น ผ้าปิดแผลติดสีเขียวอมน้ำเงิน และมีกลิ่นหวานคล้ายองุ่น','หนองจากแผลไฟไหม้'],
+ ['PSE','นักกีฬาว่ายน้ำ อายุ 17 ปี ลงสระทุกวันและมักมีน้ำขังในหู','ประมาณ 3 วัน','ปวดหูมาก เจ็บเมื่อดึงใบหู มีน้ำหนองไหลจากรูหู','สิ่งคัดหลั่งจากช่องหูชั้นนอก']
 ];
-const MAX=3;
+const MAX=4;
 let deck=[],cur=null,used=[],answered=false,score=0,solved=0,played=0,caseNo=0;
 function best(){try{return +localStorage.getItem('detBest')||0}catch(e){return 0}}
 function stats(){
@@ -510,7 +588,7 @@ function next(){
   $('dStory').textContent=cur[1];
   $('dFacts').innerHTML=[['เริ่มมีอาการ',cur[2]],['อาการ',cur[3]],['ตัวอย่างส่งตรวจ',cur[4]]].map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('');
   $('dRes').innerHTML='';$('dVerdict').innerHTML='';
-  $('dAns').innerHTML=Object.keys(O).sort(()=>Math.random()-.5).map(k=>`<button type="button" data-k="${k}">${O[k].n}</button>`).join('');
+  $('dAns').innerHTML=Object.keys(O).sort(()=>Math.random()-.5).map(k=>`<button type="button" data-k="${k}">${O[k].n}<b>${O[k].g}</b></button>`).join('');
   renderTests();
 }
 function renderTests(){
