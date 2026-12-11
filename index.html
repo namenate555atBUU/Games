@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>จับให้ได้ถ้านายแน่จริง</title>
-<meta name="claude:search" content="A microbiology memory match card game with 12 to 15 selectable pairs (24–30 cards). Each card back shows a number so a whole class can call out picks. Players flip two cards at a time to pair an English-labelled picture with the same picture labelled in Thai, such as Bread and ขนมปัง or Yeast and ยีสต์. Each match opens a short Thai explanation of the microbes involved. Styled like a Gram stain, with crystal-violet ground, safranin-pink accents and petri-dish card backs.">
+<title>เกมจุลชีววิทยา</title>
+<meta name="claude:search" content="A hub of two microbiology classroom games. Memory Match: 12 to 15 numbered card pairs that pair English-labelled pictures such as Bread or Yeast with their Thai translations, each match opening a short fact with a real micrograph. Lab Detective: read a food-poisoning case, order up to three lab tests such as Gram stain, catalase, oxidase or MacConkey agar shown as drawn petri dishes and slides, then identify one of five bacteria for points. Gram-stain violet styling, built for phones and projectors.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@500;600&family=Sarabun:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
@@ -19,6 +19,46 @@ button:focus-visible,.card:focus-visible{outline:3px solid var(--agar);outline-o
 </style>
 </head>
 <body>
+
+<style>
+[hidden]{display:none!important}
+.home-link{display:inline-flex;align-items:center;min-height:36px;color:var(--soft);text-decoration:none;font-size:15px;margin-bottom:6px}
+.home-link:hover{color:#fff}
+#v-home{min-height:100vh;padding:40px 16px 56px}
+.hm{max-width:1000px;margin:auto}
+.hm h1{font-size:clamp(34px,6vw,56px)}
+.hm h1 span{color:var(--pink)}
+.hm>p{color:var(--soft);font-size:18px;margin:10px 0 28px;max-width:60ch}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.game{display:flex;flex-direction:column;background:var(--card);color:var(--cardink);border-radius:24px;overflow:hidden;text-decoration:none;box-shadow:0 6px 0 #1a0b3d;transition:transform .2s}
+.game:hover{transform:translateY(-4px)}
+.game:focus-visible{outline:3px solid var(--agar);outline-offset:4px}
+.game .art{background:#4b2a9a;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center}
+.game .art svg{width:100%;height:100%}
+.game .tx{padding:18px 20px 22px}
+.game h2{font-size:26px}
+.game h2 small{display:block;font:500 15px Sarabun,sans-serif;color:#7b3fb5;margin-top:4px}
+.game p{margin:10px 0 14px}
+.game .go{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;background:var(--pink);color:#fff;font:600 16px Mitr,sans-serif}
+</style>
+<section id="v-home" class="view" hidden>
+  <div class="hm">
+    <h1>เกมจุลชีววิทยา<span> เลือกเล่นได้เลย</span></h1>
+    <p>เกมฝึกทบทวนความรู้จุลชีววิทยาสำหรับเล่นในห้องเรียน เล่นได้ทั้งบนจอโปรเจกเตอร์และบนมือถือ</p>
+    <div class="games">
+      <a class="game" href="#memory">
+        <div class="art"><svg viewBox="0 0 320 180" aria-hidden="true"><g transform="rotate(-10 110 95)"><rect x="66" y="34" width="84" height="112" rx="12" fill="#ffe9a8"/><circle cx="108" cy="90" r="28" fill="#ffd86b"/><text x="108" y="100" font-size="30" text-anchor="middle" fill="#5b2fb0" font-family="Mitr,sans-serif" font-weight="600">7</text></g><g transform="rotate(8 210 90)"><rect x="166" y="30" width="84" height="112" rx="12" fill="#fffaf0"/><g transform="translate(176 40) scale(.64)"><ellipse cx="42" cy="52" rx="24" ry="19" fill="#f4d58d" stroke="#b8902f" stroke-width="2.5"/><ellipse cx="70" cy="34" rx="12" ry="10" fill="#f4d58d" stroke="#b8902f" stroke-width="2.5"/></g><text x="208" y="128" font-size="15" text-anchor="middle" fill="#24124f" font-family="Mitr,sans-serif" font-weight="600">Yeast</text></g><circle cx="284" cy="34" r="8" fill="#ff4f8b"/><circle cx="36" cy="150" r="6" fill="#ff4f8b"/></svg></div>
+        <div class="tx"><h2>จับให้ได้ถ้านายแน่จริง<small>Microbiology Memory Match</small></h2><p>เปิดไพ่ทีละ 2 ใบ จับคู่ภาพที่มีชื่อภาษาอังกฤษกับใบที่มีคำแปลภาษาไทย จับคู่ได้แล้วจะได้อ่านเกร็ดความรู้เรื่องจุลินทรีย์</p><span class="go">เล่นเกมนี้</span></div>
+      </a>
+      <a class="game" href="#detective">
+        <div class="art"><svg viewBox="0 0 320 180" aria-hidden="true"><circle cx="130" cy="92" r="64" fill="#e9eef2"/><circle cx="130" cy="92" r="56" fill="#d6455f"/><g fill="#f4f0e6"><circle cx="104" cy="70" r="7"/><circle cx="140" cy="62" r="6"/><circle cx="118" cy="104" r="8"/><circle cx="154" cy="98" r="7"/><circle cx="132" cy="128" r="6"/></g><g fill="#222"><circle cx="104" cy="70" r="2.8"/><circle cx="118" cy="104" r="3"/><circle cx="154" cy="98" r="2.6"/></g><circle cx="206" cy="78" r="38" fill="rgb(255 255 255/.25)" stroke="#ffe9a8" stroke-width="10"/><path d="M232 106l38 38" stroke="#ffe9a8" stroke-width="14" stroke-linecap="round"/></svg></div>
+        <div class="tx"><h2>นักสืบวินิจฉัยเชื้อแบคทีเรีย<small>Microbiology Lab Detective</small></h2><p>อ่านประวัติผู้ป่วย เลือกส่งตรวจทางห้องปฏิบัติการได้ 3 รายการ แล้วระบุเชื้อก่อโรคจากผลที่ได้ ยิ่งใช้การทดสอบน้อย ยิ่งได้คะแนนมาก</p><span class="go">เล่นเกมนี้</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<div id="v-memory" class="view" hidden>
 
 <style>
 header{background:var(--band);padding:18px 16px}
@@ -37,6 +77,7 @@ header p{margin:4px 0 0;color:var(--soft);font-size:16px}
 <header>
   <div class="hw">
     <div>
+      <a class="home-link" href="#home">← เลือกเกม</a>
       <h1>จับให้ได้<span>ถ้านายแน่จริง</span></h1>
       <p>Microbiology Memory Match — จับคู่ภาพภาษาอังกฤษกับคำแปลภาษาไทย</p>
     </div>
@@ -137,6 +178,90 @@ main{max-width:1100px;margin:auto;padding:20px 16px 40px}
     </div>
     <button type="button" id="wA">เล่นอีกครั้ง</button>
   </div>
+</div>
+</div>
+
+<style>
+#v-detective main{max-width:880px}
+.panel{background:var(--card);color:var(--cardink);border-radius:20px;padding:20px;margin-bottom:16px}
+.panel h2{font-size:22px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.panel h2 small{font:500 15px Sarabun,sans-serif;color:#7b3fb5}
+.case{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:start}
+.case svg{width:72px;height:72px}
+.case dl{margin:10px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px}
+.case dt{font-weight:600;color:#5b2fb0}
+.case dd{margin:0}
+.tests{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:10px;margin-top:14px}
+.tests button{border-radius:14px;background:#f1ebff;color:#3a1f7a;text-align:left;padding:10px 14px;line-height:1.2;font-size:15px}
+.tests button small{display:block;font:400 13px Sarabun,sans-serif;color:#6d5e93;margin-top:3px}
+.tests button:hover:not(:disabled){background:#e2d6ff}
+.tests button:disabled{opacity:.45;cursor:default}
+.tests button.used{opacity:1;background:#5b2fb0;color:#fff}
+.tests button.used small{color:#e2d6ff}
+.left{display:inline-flex;gap:6px;margin-left:auto}
+.left i{width:14px;height:14px;border-radius:50%;background:var(--pink)}
+.left i.x{background:#e2d6ff}
+#dRes:empty::before{content:"ยังไม่มีผลการทดสอบ เลือกการทดสอบด้านบนได้สูงสุด 3 รายการ";color:#7a6c99}
+.res{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;padding:12px 0;border-top:1px solid #ece4ff;animation:pop .3s}
+.res:first-child{border-top:0}
+.res svg{width:120px;height:120px}
+.res h3{font-size:17px;margin-bottom:4px}
+.res p{margin:0}
+.ans{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:10px;margin-top:14px}
+.ans button{border-radius:14px;background:#fff;color:#24124f;border:2px solid #d9ccff;font-style:italic;font-weight:500;min-height:52px}
+.ans button:hover:not(:disabled){border-color:var(--pink)}
+.ans button.ok{background:#e3f7ea;border-color:#1f9d55;color:#145c33}
+.ans button.no{background:#ffe1ec;border-color:#c0225c;color:#8d1442}
+.ans button:disabled{cursor:default}
+#dVerdict .vh{font-size:24px;margin-bottom:6px}
+#dVerdict .vh.ok{color:#1f9d55}#dVerdict .vh.no{color:#c0225c}
+#dVerdict p{margin:8px 0}
+#dVerdict .key{background:#f1ebff;border-radius:12px;padding:10px 14px;font-size:15px}
+#dVerdict .tip{background:#fff6d6;border-radius:12px;padding:10px 14px;font-size:15px}
+#dNext{background:var(--pink);color:#fff;margin-top:12px}
+@media(max-width:520px){.case{grid-template-columns:1fr}.case svg{width:56px;height:56px}.res{grid-template-columns:88px minmax(0,1fr);gap:12px}.res svg{width:88px;height:88px}.panel{padding:16px}}
+</style>
+<div id="v-detective" class="view" hidden>
+<header>
+  <div class="hw">
+    <div>
+      <a class="home-link" href="#home">← เลือกเกม</a>
+      <h1>นักสืบ<span>วินิจฉัยเชื้อ</span></h1>
+      <p>Microbiology Lab Detective — อ่านประวัติ ส่งตรวจ แล้วระบุเชื้อก่อโรค</p>
+    </div>
+    <div class="stats">
+      <div class="st"><b id="dScore">0</b><small>คะแนนสะสม</small></div>
+      <div class="st"><b id="dSolved">0/0</b><small>คดีที่ไขได้</small></div>
+      <div class="st"><b id="dBest">0</b><small>คะแนนสูงสุด</small></div>
+      <button id="dReset" type="button" style="background:var(--pink);color:#fff">เริ่มนับใหม่</button>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="panel">
+    <h2>แฟ้มคดี <small id="dNo"></small></h2>
+    <div class="case">
+      <svg viewBox="0 0 72 72" aria-hidden="true"><rect x="8" y="6" width="56" height="62" rx="8" fill="#f1ebff"/><rect x="24" y="2" width="24" height="10" rx="4" fill="#5b2fb0"/><circle cx="36" cy="30" r="10" fill="#c9b6f5"/><path d="M18 58c2-10 9-15 18-15s16 5 18 15z" fill="#c9b6f5"/></svg>
+      <div>
+        <p id="dStory" style="margin:0"></p>
+        <dl id="dFacts"></dl>
+      </div>
+    </div>
+  </section>
+  <section class="panel">
+    <h2>สั่งตรวจทางห้องปฏิบัติการ <span class="left" id="dLeft" aria-label="จำนวนการทดสอบที่เหลือ"></span></h2>
+    <div class="tests" id="dTests"></div>
+  </section>
+  <section class="panel">
+    <h2>ผลการทดสอบ</h2>
+    <div id="dRes"></div>
+  </section>
+  <section class="panel">
+    <h2>สรุปผลการวินิจฉัย <small>ตอบได้ 1 ครั้ง ใช้การทดสอบน้อยได้โบนัสมาก</small></h2>
+    <div class="ans" id="dAns"></div>
+    <div id="dVerdict"></div>
+  </section>
+</main>
 </div>
 
 <script>
@@ -263,6 +388,172 @@ $('restart').addEventListener('click',deal);
 $('wA').addEventListener('click',()=>{$('win').classList.remove('show');deal()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('fact').classList.contains('show'))$('fB').click()});
 deal();
+}
+</script>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const PTS=[[60,34],[36,50],[82,48],[50,72],[76,78],[30,80],[60,96],[92,70],[42,30],[70,58]];
+function plate(med,col,o={}){
+  let g=`<circle cx="60" cy="60" r="57" fill="#e9eef2" stroke="#b8c4cc" stroke-width="2"/><circle cx="60" cy="60" r="50" fill="${med}"/>`;
+  if(!o.none)PTS.forEach(([x,y],i)=>{
+    const r=o.big?8:6-(i%3);
+    if(o.dbl)g+=`<circle cx="${x}" cy="${y}" r="${r+8}" fill="rgb(255 225 225/.45)"/><circle cx="${x}" cy="${y}" r="${r+4}" fill="rgb(255 245 240/.8)"/>`;
+    else if(o.halo)g+=`<circle cx="${x}" cy="${y}" r="${r+6}" fill="rgb(255 240 235/.7)"/>`;
+    if(o.ring)g+=`<circle cx="${x}" cy="${y}" r="${r+4}" fill="${o.ring}"/>`;
+    g+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${col}" stroke="rgb(0 0 0/.15)"/>`;
+    if(o.black)g+=`<circle cx="${x}" cy="${y}" r="${r*.45}" fill="#1d1a1a"/>`;
+  });
+  return `<svg viewBox="0 0 120 120" aria-hidden="true">${g}<path d="M30 22a42 42 0 0 1 30-10" stroke="#fff" stroke-width="3" fill="none" opacity=".6" stroke-linecap="round"/></svg>`;
+}
+function gram(k){
+  let g='<circle cx="60" cy="60" r="56" fill="#f5eee4" stroke="#cbbfae" stroke-width="2"/>';
+  if(k==='gnr')PTS.concat([[46,58],[86,90]]).forEach(([x,y],i)=>g+=`<rect x="${x-7}" y="${y-3}" width="14" height="6" rx="3" fill="#e2558a" transform="rotate(${i*37%180} ${x} ${y})"/>`);
+  if(k==='gpc')[[44,44],[78,52],[52,82],[84,84]].forEach(([cx,cy])=>[[0,0],[7,1],[3,6],[-5,5],[-3,-6],[5,-6],[10,8],[-8,-1]].forEach(([dx,dy])=>g+=`<circle cx="${cx+dx}" cy="${cy+dy}" r="3.6" fill="#4b2a9a"/>`));
+  if(k==='gpr')[[36,42,20],[70,36,-15],[48,74,60],[84,70,10],[64,94,-40],[30,90,90]].forEach(([x,y,a])=>g+=`<rect x="${x-11}" y="${y-4.5}" width="22" height="9" rx="1.5" fill="#4b2a9a" transform="rotate(${a} ${x} ${y})"/>`);
+  return `<svg viewBox="0 0 120 120" aria-hidden="true">${g}</svg>`;
+}
+function cat(pos){
+  let g='<rect x="10" y="48" width="100" height="26" rx="3" fill="#e6f2f7" stroke="#9fb8c4" stroke-width="2"/><ellipse cx="60" cy="61" rx="20" ry="9" fill="#cfe6ef"/><ellipse cx="60" cy="61" rx="7" ry="4" fill="#efe3c8"/>';
+  if(pos)[[52,56,3],[60,52,4],[68,57,3],[57,63,2.5],[66,64,3],[48,62,2],[62,46,2.5],[72,51,2]].forEach(([x,y,r])=>g+=`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="#7fa7b8" stroke-width="1"/>`);
+  return `<svg viewBox="0 0 120 120" aria-hidden="true">${g}<text x="60" y="98" text-anchor="middle" font-size="11" fill="#5d4f80" font-family="Sarabun,sans-serif">+ H₂O₂ 3%</text></svg>`;
+}
+function ox(pos){
+  return `<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="22" y="22" width="76" height="76" rx="4" fill="#fbf8ef" stroke="#cbbfae" stroke-width="2"/><circle cx="60" cy="60" r="18" fill="${pos?'#3b1d7a':'#f1ead8'}"/><circle cx="60" cy="60" r="8" fill="${pos?'#2a1258':'#e8dcc0'}"/><text x="60" y="112" text-anchor="middle" font-size="11" fill="#5d4f80" font-family="Sarabun,sans-serif">กระดาษชุบ oxidase</text></svg>`;
+}
+const TESTS=[
+ ['gram','Gram stain','ย้อมแกรม ดูรูปร่างและการติดสี'],
+ ['cat','Catalase test','หยด H₂O₂ ดูฟองก๊าซ'],
+ ['ox','Oxidase test','ดูการเปลี่ยนสีเป็นม่วงเข้ม'],
+ ['bap','Blood agar (BAP)','ดูโคโลนีและการสลายเม็ดเลือด'],
+ ['mac','MacConkey agar','แยกแกรมลบ ดูการหมักแลกโทส'],
+ ['xld','XLD agar','เชื้อก่อโรคในลำไส้ ดู H₂S'],
+ ['msa','Mannitol salt agar','ทนเกลือ ดูการหมัก mannitol']
+];
+const O={
+SAL:{n:'Salmonella enterica',key:'Gram-negative rod · Catalase + · Oxidase − · ไม่หมักแลกโทสบน MacConkey · โคโลนีแดงจุดดำ (H₂S) บน XLD',
+ mech:'Salmonella บุกรุกเข้าเซลล์เยื่อบุลำไส้เล็กส่วนปลาย กระตุ้นการอักเสบของลำไส้ จึงมีไข้ ปวดท้อง และท้องเสีย (salmonellosis) อาการมักเริ่ม 6–72 ชั่วโมงหลังกินอาหารที่ปนเปื้อน',
+ tip:'ปรุงไข่และเนื้อไก่ให้สุกทั่วถึง แยกเขียงและภาชนะของดิบกับของสุก',
+ r:{gram:['Gram-negative rod: แท่งสั้นติดสีชมพู',()=>gram('gnr')],
+  cat:['มีฟองก๊าซ → Catalase positive',()=>cat(1)],
+  ox:['ไม่เปลี่ยนสี → Oxidase negative',()=>ox(0)],
+  bap:['โคโลนีสีเทา ขอบเรียบ ไม่สลายเม็ดเลือดแดง (γ-hemolysis)',()=>plate('#b3233a','#d9d6cf')],
+  mac:['โคโลนีไม่มีสี → ไม่หมักแลกโทส (non-lactose fermenter, NLF)',()=>plate('#e4877f','#f4ede3')],
+  xld:['โคโลนีสีแดงมีจุดดำตรงกลาง → สร้าง H₂S',()=>plate('#d6455f','#e66a7a',{black:1})],
+  msa:['ไม่เจริญ เพราะเกลือ 7.5% ยับยั้งแบคทีเรียแกรมลบส่วนใหญ่',()=>plate('#e4877f','',{none:1})]}},
+AER:{n:'Aeromonas hydrophila',key:'Gram-negative rod · Catalase + · Oxidase + (ต่างจาก Enterobacterales) · β-hemolysis บน BAP',
+ mech:'Aeromonas พบมากในแหล่งน้ำจืดและสัตว์น้ำ เชื้อสร้างสารพิษหลายชนิด เช่น aerolysin ที่ทำลายเซลล์เยื่อบุลำไส้ ทำให้ถ่ายเป็นน้ำ ในผู้ที่ภูมิคุ้มกันต่ำอาจติดเชื้อที่แผลหรือในกระแสเลือดได้',
+ tip:'ไม่กินปลาหรือสัตว์น้ำดิบ ต้มน้ำก่อนดื่มโดยเฉพาะช่วงน้ำท่วม',
+ r:{gram:['Gram-negative rod: แท่งสั้นติดสีชมพู',()=>gram('gnr')],
+  cat:['มีฟองก๊าซ → Catalase positive',()=>cat(1)],
+  ox:['เปลี่ยนเป็นม่วงเข้มภายใน 10 วินาที → Oxidase positive',()=>ox(1)],
+  bap:['โคโลนีใหญ่สีเทา มีวงใสรอบโคโลนี (β-hemolysis)',()=>plate('#b3233a','#d9d6cf',{halo:1,big:1})],
+  mac:['โคโลนีไม่มีสีหรือชมพูจาง (หมักแลกโทสช้าหรือไม่หมัก)',()=>plate('#e4877f','#f2d9d6')],
+  xld:['โคโลนีสีเหลือง ไม่มีจุดดำ (หมักน้ำตาลได้ ไม่สร้าง H₂S)',()=>plate('#e8b04a','#f3d36b')],
+  msa:['ไม่เจริญ เพราะเกลือ 7.5% ยับยั้งแบคทีเรียแกรมลบส่วนใหญ่',()=>plate('#e4877f','',{none:1})]}},
+SAU:{n:'Staphylococcus aureus',key:'Gram-positive cocci in clusters · Catalase + · β-hemolysis · หมัก mannitol (เหลือง) บน MSA',
+ mech:'S. aureus เพิ่มจำนวนในอาหารที่ปรุงแล้ววางทิ้งไว้ที่อุณหภูมิห้อง และสร้าง enterotoxin ไว้ในอาหารก่อนกิน สารพิษนี้ทนความร้อน การอุ่นซ้ำจึงไม่ช่วย อาการอาเจียนจึงเกิดเร็วภายใน 1–6 ชั่วโมง มักไม่มีไข้ เพราะเป็นอาหารเป็นพิษจากสารพิษ ไม่ใช่การติดเชื้อในลำไส้',
+ tip:'เก็บอาหารปรุงสุกให้ร้อนเกิน 60 °C หรือแช่เย็นต่ำกว่า 5 °C ผู้ปรุงที่มีแผลที่มือต้องปิดแผลและสวมถุงมือ',
+ r:{gram:['Gram-positive cocci: กลมติดสีม่วง เรียงเป็นกลุ่มคล้ายพวงองุ่น',()=>gram('gpc')],
+  cat:['มีฟองก๊าซ → Catalase positive (ใช้แยกจาก Streptococcus)',()=>cat(1)],
+  ox:['ไม่เปลี่ยนสี → Oxidase negative',()=>ox(0)],
+  bap:['โคโลนีสีครีมถึงเหลืองทอง มีวงใส (β-hemolysis)',()=>plate('#b3233a','#f3cf5a',{halo:1})],
+  mac:['ไม่เจริญ เพราะ bile salts และ crystal violet ยับยั้งแบคทีเรียแกรมบวก',()=>plate('#e4877f','',{none:1})],
+  xld:['ไม่เจริญ เพราะ XLD มีเกลือน้ำดีที่ยับยั้งแบคทีเรียแกรมบวก',()=>plate('#d6455f','',{none:1})],
+  msa:['โคโลนีสีเหลือง และอาหารเปลี่ยนจากแดงเป็นเหลือง → หมัก mannitol',()=>plate('#f0c64a','#f7e07a')]}},
+ECO:{n:'Escherichia coli',key:'Gram-negative rod · Catalase + · Oxidase − · หมักแลกโทส (ชมพู) บน MacConkey · ไม่มี H₂S',
+ mech:'E. coli ส่วนใหญ่เป็นเชื้อประจำถิ่นในลำไส้ แต่บางกลุ่มก่อโรค เช่น ETEC ซึ่งเป็นสาเหตุหลักของท้องเสียนักเดินทาง เชื้อเกาะเยื่อบุลำไส้และสร้างสารพิษที่ทำให้เซลล์หลั่งน้ำและเกลือแร่ออกมา จึงถ่ายเป็นน้ำ การยืนยันว่าเป็นกลุ่มก่อโรคต้องตรวจเพิ่ม เช่น serotyping หรือ PCR',
+ tip:'ดื่มน้ำสะอาด ล้างผักให้สะอาด และล้างมือก่อนกินอาหาร',
+ r:{gram:['Gram-negative rod: แท่งสั้นติดสีชมพู',()=>gram('gnr')],
+  cat:['มีฟองก๊าซ → Catalase positive',()=>cat(1)],
+  ox:['ไม่เปลี่ยนสี → Oxidase negative',()=>ox(0)],
+  bap:['โคโลนีสีเทา ขอบเรียบ (บางสายพันธุ์มี β-hemolysis)',()=>plate('#b3233a','#d9d6cf')],
+  mac:['โคโลนีสีชมพูเข้ม มีตะกอนเกลือน้ำดีรอบโคโลนี → หมักแลกโทส (LF)',()=>plate('#e4877f','#c2185b',{ring:'rgb(194 24 91/.35)'})],
+  xld:['โคโลนีสีเหลือง ไม่มีจุดดำ → หมักน้ำตาล ไม่สร้าง H₂S',()=>plate('#e8b04a','#f3d36b')],
+  msa:['ไม่เจริญ เพราะเกลือ 7.5% ยับยั้งแบคทีเรียแกรมลบส่วนใหญ่',()=>plate('#e4877f','',{none:1})]}},
+CPE:{n:'Clostridium perfringens',key:'Gram-positive rod ทรงกล่อง (boxcar) · Catalase − · Anaerobe · double-zone hemolysis บน BAP',
+ mech:'สปอร์ของ C. perfringens ทนความร้อนจากการปรุงอาหาร เมื่ออาหารหม้อใหญ่ค่อย ๆ เย็นลง สปอร์จะงอกและเชื้อเพิ่มจำนวนเร็ว เมื่อกินเข้าไป เชื้อสร้างสปอร์ในลำไส้และปล่อย enterotoxin ทำให้ปวดท้องบิดและท้องเสียภายใน 8–16 ชั่วโมง มักไม่มีไข้และไม่ค่อยอาเจียน',
+ tip:'แบ่งอาหารหม้อใหญ่ใส่ภาชนะเล็กให้เย็นเร็ว และอุ่นให้ร้อนทั่วถึงก่อนเสิร์ฟ',
+ r:{gram:['Gram-positive rod: แท่งใหญ่ติดสีม่วง ปลายตัดคล้ายกล่อง (boxcar) มักไม่เห็นสปอร์ในตัวอย่าง',()=>gram('gpr')],
+  cat:['ไม่มีฟองก๊าซ → Catalase negative',()=>cat(0)],
+  ox:['ไม่เปลี่ยนสี → Oxidase negative',()=>ox(0)],
+  bap:['บ่มแบบไม่ใช้ออกซิเจน: โคโลนีสีเทา มีวงสลายเม็ดเลือด 2 ชั้น (double-zone hemolysis) ส่วนจานที่บ่มแบบใช้ออกซิเจนไม่มีเชื้อขึ้น',()=>plate('#b3233a','#cfcac0',{dbl:1})],
+  mac:['ไม่เจริญ (เป็นแกรมบวก และจานนี้บ่มแบบใช้ออกซิเจน)',()=>plate('#e4877f','',{none:1})],
+  xld:['ไม่เจริญ (เป็นแกรมบวก และจานนี้บ่มแบบใช้ออกซิเจน)',()=>plate('#d6455f','',{none:1})],
+  msa:['ไม่เจริญ (จานนี้บ่มแบบใช้ออกซิเจน)',()=>plate('#e4877f','',{none:1})]}}
+};
+const CASES=[
+ ['SAL','ผู้ป่วยชาย อายุ 21 ปี กินข้าวไข่ข้นที่ไข่ยังไม่สุกดีจากร้านหน้ามหาวิทยาลัย','ประมาณ 24 ชั่วโมงหลังกิน','ไข้ 38.5 °C ปวดท้อง คลื่นไส้ ถ่ายเหลวหลายครั้ง','อุจจาระ'],
+ ['SAL','ผู้ป่วยหญิง อายุ 34 ปี ไปงานเลี้ยงที่มีไก่ย่างซึ่งเนื้อด้านในยังเป็นสีชมพู','ประมาณ 36 ชั่วโมงหลังกิน','ไข้ หนาวสั่น ปวดท้อง ท้องเสีย บางครั้งมีมูกปน','อุจจาระ'],
+ ['AER','ผู้ป่วยชาย อายุ 45 ปี กินก้อยปลาน้ำจืดดิบในงานบุญที่บ้าน','ประมาณ 1 วันหลังกิน','ถ่ายเป็นน้ำ ปวดท้อง ไข้ต่ำ','อุจจาระ'],
+ ['AER','เด็กชาย อายุ 8 ปี ดื่มน้ำบ่อที่ไม่ได้ต้มหลังเกิดน้ำท่วมในหมู่บ้าน','ประมาณ 2 วัน','ถ่ายเป็นน้ำหลายครั้ง ปวดท้อง อ่อนเพลีย','อุจจาระ'],
+ ['SAU','ผู้เข้าร่วมสัมมนา 12 คน กินข้าวมันไก่ที่ปรุงตั้งแต่เช้าและวางไว้ที่อุณหภูมิห้องจนถึงบ่าย','1–3 ชั่วโมงหลังกิน หลายคนมีอาการพร้อมกัน','อาเจียนรุนแรง ปวดท้อง ไม่มีไข้','อาหารที่เหลือ'],
+ ['SAU','ครอบครัว 4 คนกินแซนด์วิชสลัดจากร้านที่ผู้ปรุงมีแผลอักเสบเป็นหนองที่นิ้ว','ประมาณ 3 ชั่วโมงหลังกิน','คลื่นไส้ อาเจียน ปวดท้อง ไม่มีไข้','อาหารที่เหลือ'],
+ ['ECO','นักท่องเที่ยวต่างชาติ อายุ 28 ปี ดื่มน้ำใส่น้ำแข็งและกินผักสดจากร้านริมทาง','ประมาณ 2 วันหลังเดินทางมาถึง','ถ่ายเป็นน้ำ 5–6 ครั้งต่อวัน ปวดท้องบิด ไม่มีไข้','อุจจาระ'],
+ ['ECO','นิสิตหญิง อายุ 19 ปี กินสลัดผักที่ล้างไม่สะอาดในค่ายอาสา','ประมาณ 1–2 วันหลังกิน','ถ่ายเหลวเป็นน้ำ ปวดท้อง ไข้ต่ำหรือไม่มีไข้','อุจจาระ'],
+ ['CPE','ผู้ร่วมงานบุญ 30 คน กินแกงเขียวหวานหม้อใหญ่ที่ทำไว้ตั้งแต่คืนก่อน ปล่อยให้เย็นเองช้า ๆ แล้วอุ่นก่อนเสิร์ฟ','8–12 ชั่วโมงหลังกิน','ปวดท้องบิดรุนแรง ท้องเสีย ไม่ค่อยอาเจียน ไม่มีไข้','อาหารที่เหลือ'],
+ ['CPE','พนักงานโรงงาน 20 คน กินสตูว์เนื้อจากโรงอาหารที่เก็บในหม้อใหญ่ทั้งวัน','ประมาณ 12 ชั่วโมงหลังกิน','ปวดท้อง ท้องเสียเป็นน้ำ หายเองใน 1 วัน','อาหารที่เหลือ']
+];
+const MAX=3;
+let deck=[],cur=null,used=[],answered=false,score=0,solved=0,played=0,caseNo=0;
+function best(){try{return +localStorage.getItem('detBest')||0}catch(e){return 0}}
+function stats(){
+  $('dScore').textContent=score;$('dSolved').textContent=solved+'/'+played;
+  const b=Math.max(best(),score);try{localStorage.setItem('detBest',b)}catch(e){}$('dBest').textContent=b;
+}
+function next(){
+  if(!deck.length){deck=CASES.map((c,i)=>i);for(let k=deck.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[deck[k],deck[j]]=[deck[j],deck[k]]}}
+  cur=CASES[deck.pop()];used=[];answered=false;caseNo++;
+  $('dNo').textContent='คดีที่ '+caseNo;
+  $('dStory').textContent=cur[1];
+  $('dFacts').innerHTML=[['เริ่มมีอาการ',cur[2]],['อาการ',cur[3]],['ตัวอย่างส่งตรวจ',cur[4]]].map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('');
+  $('dRes').innerHTML='';$('dVerdict').innerHTML='';
+  $('dAns').innerHTML=Object.keys(O).sort(()=>Math.random()-.5).map(k=>`<button type="button" data-k="${k}">${O[k].n}</button>`).join('');
+  renderTests();
+}
+function renderTests(){
+  const left=MAX-used.length;
+  $('dLeft').innerHTML=Array.from({length:MAX},(_,i)=>`<i class="${i<left?'':'x'}"></i>`).join('');
+  $('dLeft').setAttribute('aria-label','เหลือ '+left+' ครั้ง');
+  $('dTests').innerHTML=TESTS.map(([k,n,d])=>{const u=used.includes(k);return `<button type="button" data-t="${k}" class="${u?'used':''}" ${u||left===0||answered?'disabled':''}>${u?'✓ ':''}${n}<small>${d}</small></button>`}).join('');
+}
+$('dTests').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||b.disabled||used.length>=MAX||answered)return;
+  const k=b.dataset.t;used.push(k);
+  const [txt,g]=O[cur[0]].r[k],t=TESTS.find(x=>x[0]===k);
+  $('dRes').insertAdjacentHTML('beforeend',`<div class="res">${g()}<div><h3>${t[1]}</h3><p>${esc(txt)}</p></div></div>`);
+  renderTests();
+});
+$('dAns').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||answered)return;
+  answered=true;played++;
+  const k=b.dataset.k,ok=k===cur[0],o=O[cur[0]];
+  let gain=0;
+  if(ok){gain=10+5*(MAX-used.length);score+=gain;solved++}
+  [...$('dAns').children].forEach(x=>{x.disabled=true;if(x.dataset.k===cur[0])x.classList.add('ok');else if(x===b)x.classList.add('no')});
+  $('dVerdict').innerHTML=`<div style="margin-top:18px">
+    <div class="vh ${ok?'ok':'no'}">${ok?'ไขคดีสำเร็จ! +'+gain+' คะแนน':'ยังไม่ถูก เชื้อในคดีนี้คือ <i>'+o.n+'</i>'}</div>
+    ${ok&&used.length<MAX?`<p>ได้โบนัส ${5*(MAX-used.length)} คะแนนจากการทดสอบที่ไม่ได้ใช้</p>`:''}
+    <p class="key"><b>ลักษณะเด่น:</b> ${esc(o.key)}</p>
+    <p><b>กลไกการก่อโรค:</b> ${esc(o.mech)}</p>
+    <p class="tip"><b>การป้องกัน:</b> ${esc(o.tip)}</p>
+    <button type="button" id="dNext">คดีถัดไป →</button></div>`;
+  renderTests();stats();
+  $('dNext').focus({preventScroll:true});
+});
+$('dVerdict').addEventListener('click',e=>{if(e.target.id==='dNext'){next();window.scrollTo({top:0,behavior:'smooth'})}});
+$('dReset').addEventListener('click',()=>{score=0;solved=0;played=0;caseNo=0;deck=[];stats();next()});
+stats();next();
+
+function route(){
+  const h=location.hash.slice(1),v=h==='memory'||h==='detective'?h:'home';
+  document.querySelectorAll('.view').forEach(el=>el.hidden=el.id!=='v-'+v);
+  document.title=v==='memory'?'จับให้ได้ถ้านายแน่จริง':v==='detective'?'นักสืบวินิจฉัยเชื้อแบคทีเรีย':'เกมจุลชีววิทยา';
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);route();
 }
 </script>
 </body>
